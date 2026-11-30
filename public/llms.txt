@@ -7,10 +7,10 @@
 - **Current Role**: Senior SQA Engineer & Product Manager (LLM/TTS) at SOFOF Tech
 - **Primary Expertise**: Senior SDET, Test Automation Architecture, AppSec / Penetration Testing, AI/LLM Quality Evaluation
 - **Experience**: 6+ Years
-- **Location**: Jeddah, Saudi Arabia / Dhaka, Bangladesh (Available for Worldwide Remote, Hybrid, or Relocation)
+- **Location**: Dhaka, Bangladesh · Working Remotely for SOFOF Tech (Jeddah, Saudi Arabia)
 - **Status**: Actively Open to Senior SDET, QA Automation Lead, and Quality Architect opportunities
 - **Official Portfolio**: https://fagun.sqatesting.com/
-- **Original PDF Resume**: https://fagun.sqatesting.com/resume.pdf
+- **Latest PDF Resume**: https://fagun.sqatesting.com/MEJBAUR_BAHAR_Resume_SDET.pdf
 - **Email**: fagun115946@gmail.com
 - **Phone**: +8801316314566
 - **LinkedIn**: https://www.linkedin.com/in/mejbaur/
@@ -73,21 +73,25 @@ He is the Founder & Lead Architect of **SQATesting.com** (educating 50,000+ QA e
 
 ---
 
-## Professional Career History
+## Founded & Owned Independent Ventures
+
+1. **Koy Jabo (koyjabo.com)** — Owner & Founder
+   - Period: Dec 2025 - Present | Dhaka, Bangladesh
+   - Highlights: Independently founded, own, and architected KoyJabo.com — nationwide transit routing engine, real-time stop mapping, and high-performance PWA for 170M+ Bangladesh citizens.
+
+2. **Bug Matrix & SQATesting.com** — Owner, Founder & Creator
+   - Period: Oct 2024 - Present | Dhaka, Bangladesh (Global Platform)
+   - Highlights: Independently own and created Bug Matrix & Click 'n Test Chrome extensions (5,000+ QA users) and SQATesting.com (50,000+ monthly QA readers).
+
+---
+
+## Professional Career History (Company Roles)
 
 1. **SOFOF Tech** — Senior SQA Engineer & Product Manager (LLM/TTS)
-   - Period: Sep 2026 - Present | Jeddah, Saudi Arabia (Remote)
+   - Period: Sep 2026 - Present | Dhaka, Bangladesh · Remote (Jeddah, Saudi Arabia)
    - Highlights: Spearhead functional, latency, and safety QA for proprietary LLM and TTS audio models; lead engineering sprints as PM; deploy automated test suites across web, mobile, and APIs.
 
-2. **Koy Jabo (koyjabo.com)** — Founder & Technical Lead
-   - Period: Dec 2025 - Present | Dhaka, Bangladesh
-   - Highlights: Architected nationwide transit routing engine, real-time stop mapping, and high-performance PWA for Bangladesh citizens.
-
-3. **Bug Matrix & SQATesting.com** — Founder & Creator
-   - Period: Oct 2024 - Present | Global Platform
-   - Highlights: Published developer extensions on Chrome Web Store; founded SQATesting.com educational portal reaching 50K+ monthly engineers.
-
-4. **Markopolo AI INC** — Senior Software Engineer QA (L4)
+2. **Markopolo AI INC** — Senior Software Engineer QA (L4)
    - Period: Nov 2025 - Sep 2026 | Dhaka, Bangladesh (Remote)
    - Highlights: Led QA for AI-driven marketing and TTS models; built 200+ automated evaluation tests; built Playwright + Python test harness cutting regression cycle by 81%; managed 8-engineer QA squad.
 

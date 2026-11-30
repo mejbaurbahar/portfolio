@@ -1,189 +1,206 @@
 import React, { useState } from 'react';
-import { 
-  Cpu, 
-  ShieldAlert, 
-  Zap, 
-  Layers, 
-  Sparkles, 
-  CheckCircle2,
-  Terminal,
-  Search
-} from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Plus } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
+import { NICO_SPRING, RollButton } from './NicoMotion';
 
 interface SkillsSectionProps {
-  isDark: boolean;
+  onOpenContact: () => void;
 }
 
-export const SkillsSection: React.FC<SkillsSectionProps> = ({ isDark }) => {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [searchTerm, setSearchTerm] = useState<string>('');
+const DISCIPLINES = [
+  {
+    title: 'Test Automation',
+    icon: '⚡',
+    bg: '#FFE36E',
+    cta: 'See Playwright',
+    targetId: '#work',
+    description:
+      'Resilient end-to-end suites with auto-healing locators, parallel CI sharding, and zero flakiness.',
+    categoryIndex: 0,
+  },
+  {
+    title: 'AppSec & Hacking',
+    icon: '🛡️',
+    bg: '#FFB3D1',
+    cta: 'See XSS Recon',
+    targetId: '#work',
+    description:
+      'Offensive security audits, OWASP Top 10 exploitation, Burp Suite, and automated DevSecOps gates.',
+    categoryIndex: 1,
+  },
+  {
+    title: 'Performance & API',
+    icon: '🚀',
+    bg: '#B9DCFF',
+    cta: 'See k6 Suite',
+    targetId: '#work',
+    description:
+      'Distributed load testing up to 15,000+ VUs, REST/GraphQL contract checks, and p99 latency gates.',
+    categoryIndex: 2,
+  },
+  {
+    title: 'AI/ML & QA Ops',
+    icon: '✨',
+    bg: '#CDBBFF',
+    cta: 'See AI Lab',
+    targetId: '#lab',
+    description:
+      'LLM guardrail evaluation, prompt injection defense, Dockerized CI/CD, and ISTQB shift-left culture.',
+    categoryIndex: 4,
+  },
+];
 
-  const filteredCategories = SKILL_CATEGORIES.map(cat => {
-    if (activeCategory !== 'all' && cat.title !== activeCategory) {
-      return null;
-    }
-    if (!searchTerm.trim()) {
-      return cat;
-    }
-    const matchingSkills = cat.skills.filter(s => 
-      s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (s.highlight && s.highlight.toLowerCase().includes(searchTerm.toLowerCase()))
-    );
-    if (matchingSkills.length === 0) return null;
-    return { ...cat, skills: matchingSkills };
-  }).filter(Boolean) as typeof SKILL_CATEGORIES;
+export const SkillsSection: React.FC<SkillsSectionProps> = ({ onOpenContact }) => {
+  const [expandedSkill, setExpandedSkill] = useState<string | null>(null);
+
+  const toggleSkill = (key: string) => {
+    setExpandedSkill((prev) => (prev === key ? null : key));
+  };
 
   return (
-    <section id="expertise" className="py-16 scroll-mt-16 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-cyan-400 mb-2">
-              <Cpu className="w-3.5 h-3.5" />
-              <span>Full-Spectrum QA & Security Architecture</span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight font-display text-balance">
-              Technical <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">Competencies</span> & Toolchain
-            </h2>
-            <p className={`mt-2 text-sm sm:text-base max-w-2xl ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-              Over 6 years of deep specialization across end-to-end test automation frameworks, penetration testing, distributed load performance, and generative AI quality systems.
-            </p>
-          </div>
-
-          {/* Quick Skill Search input */}
-          <div className="w-full md:w-72">
-            <div className={`flex items-center px-3 py-2 rounded-xl border ${
-              isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-800'
-            }`}>
-              <Search className="w-4 h-4 text-slate-400 mr-2 shrink-0" />
-              <input
-                type="text"
-                placeholder="Search skills (e.g. Playwright, XSS)..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="bg-transparent text-xs sm:text-sm outline-none w-full placeholder:text-slate-500"
-              />
-            </div>
-          </div>
+    <section id="skills" className="nico-frame px-5 sm:px-8 md:px-10 py-8 sm:py-12">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div className="flex items-start gap-2">
+          <h2 className="font-display font-semibold text-4xl sm:text-5xl md:text-[64px] leading-[0.95] text-[#0E0E0E]">
+            What I do
+          </h2>
+          <span className="font-mono text-xs sm:text-sm font-medium text-[#6B6B6B] mt-1">
+            04
+          </span>
         </div>
 
-        {/* Skill Category Filter Buttons */}
-        <div className="flex flex-wrap items-center gap-2 mb-8">
-          <button
-            onClick={() => setActiveCategory('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              activeCategory === 'all'
-                ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-sm'
-                : isDark ? 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white' : 'bg-slate-100 border border-slate-200 text-slate-700 hover:text-black'
-            }`}
-          >
-            All Competencies
-          </button>
-          {SKILL_CATEGORIES.map(cat => (
-            <button
-              key={cat.title}
-              onClick={() => setActiveCategory(cat.title)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                activeCategory === cat.title
-                  ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-sm'
-                  : isDark ? 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white' : 'bg-slate-100 border border-slate-200 text-slate-700 hover:text-black'
-              }`}
+        <p className="text-xs sm:text-sm text-[#6B6B6B] max-w-xs sm:text-right">
+          Pick a discipline. End-to-end quality engineering from first commit to production.
+        </p>
+      </div>
+
+      {/* 4 Pastel Capability Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+        {DISCIPLINES.map((disc, idx) => {
+          const category = SKILL_CATEGORIES[disc.categoryIndex];
+          const topSkills = category ? category.skills.slice(0, 4) : [];
+
+          return (
+            <motion.div
+              key={disc.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ ...NICO_SPRING, delay: idx * 0.07 }}
+              className="rounded-[20px] p-2.5 flex flex-col justify-between"
+              style={{ backgroundColor: disc.bg }}
             >
-              {cat.title}
-            </button>
-          ))}
-        </div>
-
-        {/* Categories Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCategories.map((category) => {
-            const isAutomation = category.color === 'cyan';
-            const isSecurity = category.color === 'purple';
-            const isPerf = category.color === 'amber';
-            const isOps = category.color === 'emerald';
-
-            return (
-              <div
-                key={category.title}
-                className={`rounded-2xl border p-5 sm:p-6 transition-all duration-300 ${
-                  isDark 
-                    ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700 shadow-xl shadow-black/20' 
-                    : 'bg-white border-slate-200 hover:border-slate-300 shadow-md shadow-slate-200/50'
-                }`}
-              >
-                {/* Category Header */}
-                <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-800/60">
-                  <div className="flex items-center gap-2.5">
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                      isAutomation ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30' :
-                      isSecurity ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30' :
-                      isPerf ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' :
-                      isOps ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' :
-                      'bg-rose-500/15 text-rose-400 border border-rose-500/30'
-                    }`}>
-                      {isAutomation && <Cpu className="w-4 h-4" />}
-                      {isSecurity && <ShieldAlert className="w-4 h-4" />}
-                      {isPerf && <Zap className="w-4 h-4" />}
-                      {isOps && <Layers className="w-4 h-4" />}
-                      {!isAutomation && !isSecurity && !isPerf && !isOps && <Sparkles className="w-4 h-4" />}
-                    </div>
-                    <h3 className="font-display font-bold text-base tracking-tight">
-                      {category.title}
-                    </h3>
-                  </div>
-
-                  <span className="text-xs font-mono text-slate-400 tabular-nums">
-                    {category.skills.length} tools
-                  </span>
+              <div className="p-3 sm:p-4">
+                <div className="flex items-center justify-between gap-2 mb-6">
+                  <span className="text-2xl">{disc.icon}</span>
+                  <a
+                    href={disc.targetId}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document.querySelector(disc.targetId)?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="px-3 py-1 rounded-full bg-white text-[#0E0E0E] text-xs font-medium hover:bg-[#0E0E0E] hover:text-white transition-colors"
+                  >
+                    {disc.cta}
+                  </a>
                 </div>
 
-                {/* Skills List with Level Bars */}
-                <div className="space-y-4">
-                  {category.skills.map((skill) => (
-                    <div key={skill.name} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-slate-200">
+                <h3 className="font-display font-semibold text-2xl sm:text-[26px] text-[#0E0E0E] mb-2">
+                  {disc.title}
+                </h3>
+                <p className="text-xs sm:text-[13px] text-[#0E0E0E]/80 leading-relaxed min-h-[54px]">
+                  {disc.description}
+                </p>
+              </div>
+
+              {/* Inner White Sub-List */}
+              <div className="rounded-[14px] bg-white p-2.5 space-y-1">
+                {topSkills.map((skill) => {
+                  const key = `${disc.title}-${skill.name}`;
+                  const isOpen = expandedSkill === key;
+                  return (
+                    <div key={skill.name} className="rounded-xl overflow-hidden">
+                      <button
+                        onClick={() => toggleSkill(key)}
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-[#F3F3F3] text-left transition-colors cursor-pointer"
+                      >
+                        <span className="text-xs sm:text-[13px] font-medium text-[#0E0E0E] truncate">
                           {skill.name}
                         </span>
-                        <span className="font-mono text-cyan-400 font-bold tabular-nums">
-                          {skill.level}%
-                        </span>
-                      </div>
+                        <motion.span
+                          animate={{ rotate: isOpen ? 45 : 0 }}
+                          transition={NICO_SPRING}
+                          className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[#0E0E0E]"
+                          style={{ backgroundColor: disc.bg }}
+                        >
+                          <Plus className="w-3 h-3" />
+                        </motion.span>
+                      </button>
 
-                      {/* Smooth Progress Bar */}
-                      <div className={`h-1.5 w-full rounded-full overflow-hidden ${
-                        isDark ? 'bg-slate-800' : 'bg-slate-200'
-                      }`}>
-                        <div
-                          className={`h-full rounded-full transition-all duration-700 ${
-                            isAutomation ? 'bg-gradient-to-r from-cyan-500 to-blue-500' :
-                            isSecurity ? 'bg-gradient-to-r from-purple-500 to-pink-500' :
-                            isPerf ? 'bg-gradient-to-r from-amber-500 to-orange-500' :
-                            isOps ? 'bg-gradient-to-r from-emerald-500 to-teal-500' :
-                            'bg-gradient-to-r from-rose-500 to-pink-500'
-                          }`}
-                          style={{ width: `${skill.level}%` }}
-                        />
-                      </div>
-
-                      {skill.highlight && (
-                        <p className="text-[11px] text-slate-400 font-mono line-clamp-1">
-                          {skill.highlight}
-                        </p>
-                      )}
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <div className="px-2.5 pb-2.5 pt-1 text-[11px] text-[#555555]">
+                              <div className="flex items-center justify-between mb-1">
+                                <span>Proficiency</span>
+                                <span className="font-mono font-semibold text-[#0E0E0E]">
+                                  {skill.level}%
+                                </span>
+                              </div>
+                              {skill.highlight && <p className="leading-snug">{skill.highlight}</p>}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
-                  ))}
-                </div>
-
+                  );
+                })}
               </div>
-            );
-          })}
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Black CTA Strip */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={NICO_SPRING}
+        className="mt-4 rounded-[18px] bg-[#0E0E0E] text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <div className="flex items-center gap-3.5">
+          <img
+            src="Assets/Icons/profile-hero.png"
+            alt="Mejbaur Bahar Fagun"
+            className="w-10 h-10 rounded-full object-cover bg-[#FFE36E] shrink-0"
+          />
+          <div>
+            <div className="font-display font-semibold text-sm sm:text-base text-white">
+              Need an SDET Lead or AppSec Audit?
+            </div>
+            <div className="text-xs text-white/65">
+              Tell me about your stack and release bottlenecks — let&apos;s architect the solution.
+            </div>
+          </div>
         </div>
 
-      </div>
+        <RollButton
+          variant="white"
+          onClick={onOpenContact}
+          className="self-start sm:self-auto px-5 py-2.5 text-xs sm:text-sm font-semibold shrink-0"
+        >
+          Let&apos;s talk
+        </RollButton>
+      </motion.div>
     </section>
   );
 };

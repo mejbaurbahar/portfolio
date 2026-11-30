@@ -1,272 +1,228 @@
-import React, { useState } from 'react';
-import { Mail, Send, Copy, Check, CheckCircle2, MessageSquare, Clock, MapPin, Github, Linkedin, ExternalLink } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ArrowUpRight, Copy, Check, ChevronUp, ChevronDown, Send } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { NICO_SPRING, RollButton } from './NicoMotion';
 
-interface ContactSectionProps {
-  isDark: boolean;
-}
+export const ContactSection: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+  const [duration, setDuration] = useState<number>(30);
+  const [showForm, setShowForm] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [sent, setSent] = useState(false);
+  const [clock, setClock] = useState('9:58 PM');
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ isDark }) => {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    serviceType: 'automation',
-    timeline: 'immediate',
-    message: ''
-  });
+  useEffect(() => {
+    const update = () => {
+      try {
+        setClock(
+          new Date().toLocaleTimeString('en-US', {
+            timeZone: 'Asia/Dhaka',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true,
+          })
+        );
+      } catch {
+        setClock('9:58 PM');
+      }
+    };
+    update();
+    const id = setInterval(update, 30000);
+    return () => clearInterval(id);
+  }, []);
 
-  const handleCopyEmail = () => {
+  const handleCopy = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const cycleDuration = (dir: 1 | -1) => {
+    const steps = [15, 30, 45, 60];
+    const idx = steps.indexOf(duration);
+    const nextIdx = (idx + dir + steps.length) % steps.length;
+    setDuration(steps[nextIdx]);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setFormSubmitted(true);
-  };
-
-  const handleResetForm = () => {
-    setFormSubmitted(false);
-    setFormData({
-      name: '',
-      email: '',
-      serviceType: 'automation',
-      timeline: 'immediate',
-      message: ''
-    });
+    const subject = encodeURIComponent(`QA / SDET Inquiry (${duration}m intro) from ${name || 'Website'}`);
+    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+    window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
+    setSent(true);
+    setTimeout(() => setSent(false), 4000);
   };
 
   return (
-    <section id="contact" className="py-16 scroll-mt-16 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-cyan-400 mb-2">
-            <Mail className="w-3.5 h-3.5" />
-            <span>Initiate Collaboration</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight font-display text-balance">
-            Let's Architect <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">Resilient Systems</span> Together
+    <section
+      id="contact"
+      className="nico-frame-dark text-white px-5 sm:px-8 md:px-10 py-10 sm:py-14"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        {/* Left Headline + Copy Email */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+          <h2 className="font-display font-semibold text-4xl sm:text-5xl md:text-[56px] leading-[1.02] tracking-[-0.04em]">
+            Let&apos;s ship software people trust.
           </h2>
-          <p className={`mt-2 text-sm sm:text-base leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-            Available for Senior / Lead SDET consulting, automated framework audits, penetration testing engagements, or enterprise team training.
-          </p>
+
+          <div>
+            <button
+              onClick={handleCopy}
+              className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#1A1A1E] hover:bg-[#25252A] border border-white/10 transition-colors text-left cursor-pointer"
+            >
+              <span className="w-8 h-8 rounded-xl bg-[#CDBBFF]/20 text-[#CDBBFF] flex items-center justify-center shrink-0">
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              </span>
+              <div>
+                <div className="text-[11px] text-white/55">
+                  {copied ? 'Copied to clipboard!' : 'Copy address'}
+                </div>
+                <div className="text-sm font-medium text-white">
+                  {PERSONAL_INFO.email}
+                </div>
+              </div>
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Left Column: Direct Contact Info & Direct Links */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Quick Email Card */}
-            <div className={`rounded-2xl border p-6 ${
-              isDark ? 'bg-slate-900/70 border-slate-800' : 'bg-white border-slate-200 shadow-md'
-            }`}>
-              <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
-                Direct Email Inquiries
-              </div>
-              
-              <div className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-700/50 bg-slate-950/40 font-mono text-xs sm:text-sm">
-                <span className="text-cyan-400 font-semibold truncate">
-                  {PERSONAL_INFO.email}
-                </span>
-                <button
-                  onClick={handleCopyEmail}
-                  className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-sans font-medium bg-slate-800 text-slate-200 hover:text-white transition-colors shrink-0"
-                >
-                  {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedEmail ? 'Copied!' : 'Copy'}</span>
-                </button>
-              </div>
-
-              <div className="flex items-center gap-2 mt-4 text-xs text-slate-400">
-                <Clock className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Typical response time: Under 24 hours</span>
-              </div>
-            </div>
-
-            {/* Availability & Location Card */}
-            <div className={`rounded-2xl border p-6 space-y-4 ${
-              isDark ? 'bg-slate-900/70 border-slate-800' : 'bg-white border-slate-200 shadow-md'
-            }`}>
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-200">Current Status</div>
-                  <div className="text-xs text-emerald-400 font-mono">Open for Senior Engagements</div>
+        {/* Right Bento Cards */}
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+          {/* Left 7 Cols: Intro Call + Purple Info */}
+          <div className="sm:col-span-7 flex flex-col gap-3.5">
+            <div className="rounded-[18px] bg-[#1A1A1E] border border-white/10 p-5 flex items-center justify-between gap-4">
+              <div>
+                <div className="text-xs text-white/55 mb-2">💬 Intro call</div>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-display font-semibold text-4xl sm:text-5xl tabular-nums">
+                    {duration}
+                  </span>
+                  <span className="text-lg text-white/60">min</span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-200">Location & Timezone</div>
-                  <div className="text-xs text-slate-400 font-mono">UTC+6 · Remote Worldwide</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Channels */}
-            <div className="flex items-center gap-3">
-              <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noreferrer"
-                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border text-xs font-semibold transition-colors ${
-                  isDark ? 'border-slate-800 bg-slate-900/60 hover:bg-slate-800 text-slate-200' : 'border-slate-300 bg-white hover:bg-slate-100 text-slate-800'
-                }`}
-              >
-                <Github className="w-4 h-4" />
-                <span>GitHub @mejbaurbahar</span>
-              </a>
-
-              <a
-                href="https://sqatesting.com"
-                target="_blank"
-                rel="noreferrer"
-                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border text-xs font-semibold transition-colors ${
-                  isDark ? 'border-slate-800 bg-slate-900/60 hover:bg-slate-800 text-cyan-400' : 'border-slate-300 bg-white hover:bg-slate-100 text-cyan-700'
-                }`}
-              >
-                <ExternalLink className="w-4 h-4" />
-                <span>SQATesting.com</span>
-              </a>
-            </div>
-
-          </div>
-
-          {/* Right Column: Interactive Consultation & Project Inquiry Form */}
-          <div className={`lg:col-span-7 rounded-2xl border p-6 sm:p-8 ${
-            isDark ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xl'
-          }`}>
-            {formSubmitted ? (
-              <div className="py-12 text-center space-y-4">
-                <div className="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-7 h-7" />
-                </div>
-                <h3 className="text-xl font-bold font-display tracking-tight">
-                  Inquiry Dispatched Successfully!
-                </h3>
-                <p className={`text-sm max-w-md mx-auto leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-                  Thank you, <span className="text-cyan-400 font-semibold">{formData.name}</span>. Your project request has been logged. Fagun will review your scope and follow up directly at <span className="font-mono text-slate-200">{formData.email}</span> within 24 hours.
-                </p>
-                <div className="pt-4">
+              <div className="flex items-center gap-2.5">
+                <div className="flex flex-col gap-1">
                   <button
-                    onClick={handleResetForm}
-                    className="px-4 py-2 rounded-xl text-xs font-medium border border-slate-700 hover:bg-slate-800 transition-colors"
+                    onClick={() => cycleDuration(1)}
+                    aria-label="Increase duration"
+                    className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
                   >
-                    Send Another Message
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={() => cycleDuration(-1)}
+                    aria-label="Decrease duration"
+                    className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
+                  >
+                    <ChevronDown className="w-3.5 h-3.5" />
                   </button>
                 </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="text-xs font-mono uppercase tracking-wider text-cyan-400 mb-1 font-bold">
-                  Technical Project / Consultation Request
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-mono text-slate-400 mb-1">Your Name *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Sarah Jenkins"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className={`w-full px-3.5 py-2 rounded-xl border text-sm outline-none transition-colors ${
-                        isDark ? 'bg-slate-950 border-slate-800 text-white focus:border-cyan-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-cyan-500'
-                      }`}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-mono text-slate-400 mb-1">Work Email *</label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="e.g. s.jenkins@company.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className={`w-full px-3.5 py-2 rounded-xl border text-sm outline-none transition-colors ${
-                        isDark ? 'bg-slate-950 border-slate-800 text-white focus:border-cyan-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-cyan-500'
-                      }`}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-mono text-slate-400 mb-1">Service / Objective</label>
-                    <select
-                      value={formData.serviceType}
-                      onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                      className={`w-full px-3.5 py-2 rounded-xl border text-sm outline-none cursor-pointer ${
-                        isDark ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
-                      }`}
-                    >
-                      <option value="automation">Test Automation Architecture (Playwright/Cypress)</option>
-                      <option value="security">Application Security / OWASP Penetration Audit</option>
-                      <option value="performance">Load & Performance Engineering (k6)</option>
-                      <option value="ai-qa">AI/LLM Model Quality & Guardrails</option>
-                      <option value="lead-sdet">Full-Time / Contract Senior SDET Role</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-mono text-slate-400 mb-1">Target Timeline</label>
-                    <select
-                      value={formData.timeline}
-                      onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                      className={`w-full px-3.5 py-2 rounded-xl border text-sm outline-none cursor-pointer ${
-                        isDark ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
-                      }`}
-                    >
-                      <option value="immediate">Immediate / Urgent (&lt; 2 weeks)</option>
-                      <option value="month">Within next 30 days</option>
-                      <option value="quarter">Next Quarter / Planning</option>
-                      <option value="flexible">Exploratory Discussion</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono text-slate-400 mb-1">Project Scope / Message *</label>
-                  <textarea
-                    rows={4}
-                    required
-                    placeholder="Describe your tech stack, testing pain points, framework requirements, or audit objectives..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className={`w-full p-3.5 rounded-xl border text-sm outline-none resize-none transition-colors ${
-                      isDark ? 'bg-slate-950 border-slate-800 text-white focus:border-cyan-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-cyan-500'
-                    }`}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-md shadow-cyan-500/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                <RollButton
+                  variant="white"
+                  onClick={() => setShowForm(!showForm)}
+                  className="px-4 py-2.5 text-xs sm:text-sm font-semibold"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Submit Technical Inquiry</span>
-                </button>
-              </form>
-            )}
+                  {showForm ? 'Close form' : 'Book a call'}
+                </RollButton>
+              </div>
+            </div>
+
+            <div className="rounded-[18px] bg-[#4B32C3] p-5 flex flex-col justify-between min-h-[130px]">
+              <div className="text-xs text-white/75 flex items-center gap-1.5 mb-3">
+                <span>🕒</span>
+                <span>{clock} in Dhaka, BD · Remote (SOFOF, Jeddah)</span>
+              </div>
+              <p className="text-sm text-white/95 leading-relaxed">
+                Tell me about your product, automation bottlenecks, or security goals.{' '}
+                <strong className="font-semibold">I reply within 24 hours.</strong>
+              </p>
+            </div>
           </div>
 
-        </div>
+          {/* Right 5 Cols: Lavender Portrait Card */}
+          <div className="sm:col-span-5 rounded-[18px] bg-[#CDBBFF] text-[#0E0E0E] p-4 flex flex-col justify-between min-h-[250px]">
+            <div className="flex-1 flex items-center justify-center py-2">
+              <img
+                src="Assets/Icons/profile-hero.png"
+                alt="Mejbaur Bahar Fagun"
+                className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl object-cover object-top"
+              />
+            </div>
 
+            <div className="flex items-end justify-between gap-2 pt-2">
+              <div>
+                <div className="font-display font-semibold text-base text-[#0E0E0E]">
+                  {PERSONAL_INFO.name}
+                </div>
+                <div className="text-[11px] text-[#2D1E6B] font-medium">
+                  Senior SDET &amp; Ethical Hacker
+                </div>
+              </div>
+              <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                className="w-8 h-8 rounded-full bg-white hover:bg-[#0E0E0E] hover:text-white flex items-center justify-center text-[#0E0E0E] transition-colors shrink-0"
+              >
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Expandable Quick Message Form */}
+      <AnimatePresence>
+        {showForm && (
+          <motion.form
+            initial={{ opacity: 0, y: -10, height: 0 }}
+            animate={{ opacity: 1, y: 0, height: 'auto' }}
+            exit={{ opacity: 0, y: -10, height: 0 }}
+            transition={NICO_SPRING}
+            onSubmit={handleSubmit}
+            className="mt-6 rounded-[18px] bg-[#1A1A1E] border border-white/10 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-3 overflow-hidden"
+          >
+          <input
+            type="text"
+            required
+            placeholder="Your name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#CDBBFF]"
+          />
+          <input
+            type="email"
+            required
+            placeholder="Your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#CDBBFF]"
+          />
+          <div className="flex gap-2">
+            <input
+              type="text"
+              required
+              placeholder="Project or role details..."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              className="flex-1 px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#CDBBFF]"
+            />
+            <button
+              type="submit"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFE36E] text-[#0E0E0E] font-semibold text-xs sm:text-sm hover:bg-white transition-colors cursor-pointer shrink-0"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>{sent ? 'Opened!' : 'Send'}</span>
+            </button>
+          </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

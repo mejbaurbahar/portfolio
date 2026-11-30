@@ -1,8 +1,9 @@
 # Robots.txt for https://fagun.sqatesting.com/
-# Portfolio of Mejbaur Bahar Fagun - Senior SDET & Ethical Hacker
+# Portfolio of Mejbaur Bahar Fagun - Senior SDET, QA Automation Architect & Ethical Hacker
 
 User-agent: *
 Allow: /
+Allow: /MEJBAUR_BAHAR_Resume_SDET.pdf
 Allow: /MEJBAUR_BAHAR_Senior_SDET_Resume.pdf
 Allow: /resume.pdf
 Allow: /llms.txt
@@ -38,6 +39,9 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: ChatGPT-User
 Allow: /
 
@@ -51,6 +55,21 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
 Allow: /
 
 User-agent: CCBot

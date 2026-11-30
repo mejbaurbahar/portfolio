@@ -8,7 +8,7 @@ export const PERSONAL_INFO = {
   bio: 'Senior Quality Assurance Engineer and Certified Ethical Hacker (CEH) with over 6 years of experience architecting enterprise test automation frameworks (Playwright, Cypress, Selenium), offensive AppSec testing (OWASP Top 10, XSS, API security), and AI/ML model quality validation. Creator of Fagun MCP (autonomous browser QA engine), Bug Matrix, KoyJabo.com, and founder of SQATesting.com.',
   email: 'fagun115946@gmail.com',
   phone: '+8801316314566',
-  location: 'Jeddah, Saudi Arabia · Remote Worldwide',
+  location: 'Dhaka, Bangladesh · Remote (SOFOF Tech, Jeddah)',
   github: 'https://github.com/mejbaurbahar',
   website: 'https://fagun.sqatesting.com',
   linkedin: 'https://www.linkedin.com/in/mejbaur/',
@@ -370,6 +370,41 @@ class FagunXSSRecon:
   }
 ];
 
+export const FOUNDED_VENTURES: Experience[] = [
+  {
+    id: 'koyjabo',
+    role: 'Owner & Founder',
+    company: 'Koy Jabo (koyjabo.com)',
+    logoUrl: 'Assets/logos/koyjabo.png',
+    period: 'Dec 2025 - Present',
+    location: 'Dhaka, Bangladesh · Independent Venture',
+    type: 'Owner & Founder',
+    highlights: [
+      'Founded and own KoyJabo.com — a nationwide transport discovery and smart route-finding platform for Bangladesh.',
+      'Engineered multi-modal route navigation covering local buses, Metro Rail, trains, launches, and domestic flights for 170M+ citizens.',
+      'Sole technical founder directing full-stack architecture, GIS routing data, mobile apps, and scalable web infrastructure.'
+    ],
+    skills: ['Product Architecture', 'Full-Stack', 'GIS Routing', 'React', 'Mobile Apps', 'Owner & Founder'],
+    color: 'emerald'
+  },
+  {
+    id: 'bugmatrix',
+    role: 'Owner, Founder & Creator',
+    company: 'Bug Matrix & SQATesting.com',
+    logoUrl: 'Assets/logos/bugmatrix.png',
+    period: 'Oct 2024 - Present',
+    location: 'Dhaka, Bangladesh · Global Platform',
+    type: 'Owner & Founder',
+    highlights: [
+      'Created and own "Bug Matrix" and "Click \'n Test" on Chrome Web Store, trusted by 5,000+ QA engineers worldwide.',
+      'Provides one-click responsive device presets, simulated network throttling, instant DOM element bounding boxes, and one-click export to JIRA & GitHub.',
+      'Founded SQATesting.com, educating 50,000+ monthly QA engineers with open-source test frameworks and certification guides.'
+    ],
+    skills: ['Chrome Extensions', 'Manifest V3', 'DevTools Protocol', 'SQATesting.com', 'Owner & Founder'],
+    color: 'purple'
+  }
+];
+
 export const EXPERIENCES: Experience[] = [
   {
     id: 'sofof-tech',
@@ -377,7 +412,7 @@ export const EXPERIENCES: Experience[] = [
     company: 'SOFOF Tech',
     logoUrl: 'Assets/logos/sofof.png',
     period: 'Sep 2026 - Present',
-    location: 'Jeddah, Saudi Arabia · Remote',
+    location: 'Dhaka, Bangladesh · Remote (Jeddah, Saudi Arabia)',
     type: 'Full-Time',
     highlights: [
       'Lead functional, performance, and security testing for LLM and TTS models, evaluating output accuracy, latency, and reliability.',
@@ -387,38 +422,6 @@ export const EXPERIENCES: Experience[] = [
     ],
     skills: ['Playwright', 'LLM / TTS QA', 'CI/CD Pipelines', 'API Testing', 'AppSec', 'Product Management'],
     color: 'cyan'
-  },
-  {
-    id: 'koyjabo',
-    role: 'Founder & Technical Lead',
-    company: 'Koy Jabo (koyjabo.com)',
-    logoUrl: 'Assets/logos/koyjabo.png',
-    period: 'Dec 2025 - Present',
-    location: 'Dhaka, Bangladesh · Remote',
-    type: 'Founder / Venture',
-    highlights: [
-      'Founded and architected KoyJabo.com — a nationwide transport discovery and smart route-finding platform for Bangladesh.',
-      'Engineered multi-modal route navigation covering local buses, Metro Rail, trains, launches, and domestic flights for 170M+ citizens.',
-      'Sole technical founder directing full-stack development, GIS routing data, mobile apps, and scalable web infrastructure.'
-    ],
-    skills: ['Product Architecture', 'Full-Stack', 'GIS Routing', 'React', 'Mobile Apps', 'Startup Leadership'],
-    color: 'emerald'
-  },
-  {
-    id: 'bugmatrix',
-    role: 'Founder & Creator',
-    company: 'Bug Matrix & SQATesting.com',
-    logoUrl: 'Assets/logos/bugmatrix.png',
-    period: 'Oct 2024 - Present',
-    location: 'Global Platform · Chrome Web Store',
-    type: 'Founder / Product',
-    highlights: [
-      'Created and published "Bug Matrix" and "Click \'n Test" on Chrome Web Store, trusted by 5,000+ QA engineers worldwide.',
-      'Provides one-click responsive device presets, simulated network throttling, instant DOM element bounding boxes, and one-click export to JIRA & GitHub.',
-      'Founded SQATesting.com, educating 50,000+ monthly QA engineers with open-source test frameworks and certification guides.'
-    ],
-    skills: ['Chrome Extensions', 'Manifest V3', 'DevTools Protocol', 'Productivity Tools', 'Community Leadership'],
-    color: 'purple'
   },
   {
     id: 'markopolo',

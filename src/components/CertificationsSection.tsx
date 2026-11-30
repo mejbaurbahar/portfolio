@@ -1,147 +1,227 @@
 import React, { useState } from 'react';
-import { ShieldCheck, CheckCircle2, Award, ExternalLink, Lock, Check } from 'lucide-react';
-import { CERTIFICATIONS } from '../data/portfolioData';
+import { motion, AnimatePresence } from 'motion/react';
+import { ArrowUpRight, ShieldCheck, Award } from 'lucide-react';
+import { CERTIFICATIONS, EXPERIENCES } from '../data/portfolioData';
+import { NICO_SPRING, RollingNumber } from './NicoMotion';
 
-interface CertificationsSectionProps {
-  isDark: boolean;
+interface ShowcaseItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  badge: string;
+  description: string;
+  tags: string[];
+  logoUrl?: string;
+  link?: string;
 }
 
-export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ isDark }) => {
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+const SHOWCASE_ITEMS: ShowcaseItem[] = [
+  ...CERTIFICATIONS.map((c) => ({
+    id: c.id,
+    name: c.name,
+    subtitle: c.issuer,
+    badge: c.credentialId,
+    description: c.description,
+    tags: c.skillsCovered.slice(0, 3),
+    link: c.verificationUrl,
+  })),
+  ...EXPERIENCES.slice(0, 5).map((e) => ({
+    id: e.id,
+    name: e.company,
+    subtitle: e.role,
+    badge: e.period.split('·')[0].trim(),
+    description: e.highlights[0],
+    tags: e.skills.slice(0, 3),
+    logoUrl: e.logoUrl,
+  })),
+];
 
-  const handleCopyId = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
+export const CertificationsSection: React.FC = () => {
+  const [selectedId, setSelectedId] = useState<string>(SHOWCASE_ITEMS[0].id);
+  const selected = SHOWCASE_ITEMS.find((item) => item.id === selectedId) || SHOWCASE_ITEMS[0];
 
   return (
-    <section id="credentials" className="py-16 scroll-mt-16 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-emerald-400 mb-2">
-            <Award className="w-3.5 h-3.5" />
-            <span>Verified Credentials & Accreditations</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight font-display text-balance">
-            Industry <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">Certifications</span> & Security Badges
+    <section id="credentials" className="nico-frame px-5 sm:px-8 md:px-10 py-8 sm:py-12">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div className="flex items-start gap-2">
+          <h2 className="font-display font-semibold text-4xl sm:text-5xl md:text-[64px] leading-[0.95] text-[#0E0E0E]">
+            Credentials &amp; Orgs
           </h2>
-          <p className={`mt-2 text-sm sm:text-base leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-            Rigorous international certifications across offensive ethical hacking, enterprise application security, and ISTQB test engineering.
-          </p>
+          <span className="font-mono text-xs sm:text-sm font-medium text-[#6B6B6B] mt-1">
+            0{SHOWCASE_ITEMS.length}
+          </span>
         </div>
 
-        {/* Certifications Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {CERTIFICATIONS.map((cert) => {
-            const isSecurity = cert.badgeType === 'security';
-            const isQa = cert.badgeType === 'qa';
+        <p className="text-xs sm:text-sm text-[#6B6B6B]">
+          Pick a card to inspect verified impact.
+        </p>
+      </div>
 
+      {/* Left Featured Lavender Card + Right 3x3 Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* Left Featured Card */}
+        <div className="lg:col-span-4 rounded-[20px] bg-[#CDBBFF] p-5 sm:p-6 flex flex-col justify-between min-h-[320px]">
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-6">
+              <span className="font-display font-semibold text-sm text-[#2D1E6B]">
+                Verified since 2021
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-white/80 text-[11px] font-mono font-semibold text-[#0E0E0E]">
+                {selected.badge}
+              </span>
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selected.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  {selected.logoUrl ? (
+                    <img
+                      src={selected.logoUrl}
+                      alt={selected.name}
+                      className="w-12 h-12 rounded-2xl object-contain bg-white p-2 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-6 h-6 text-[#2D1E6B]" />
+                    </div>
+                  )}
+                  <div>
+                    <h3 className="font-display font-semibold text-xl text-[#0E0E0E] leading-tight">
+                      {selected.name}
+                    </h3>
+                    <p className="text-xs text-[#2D1E6B] font-medium">{selected.subtitle}</p>
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#0E0E0E]/85 leading-relaxed mb-4">
+                  {selected.description}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="rounded-2xl bg-white p-3.5 flex items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {selected.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-0.5 rounded-full bg-[#F3F3F3] text-[11px] font-medium text-[#0E0E0E]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            {selected.link && (
+              <a
+                href={selected.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 w-8 h-8 rounded-full bg-[#CDBBFF] hover:bg-[#0E0E0E] hover:text-white flex items-center justify-center text-[#0E0E0E] transition-colors"
+                title="Verify credential"
+              >
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* Right 3x3 Grid */}
+        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {SHOWCASE_ITEMS.map((item) => {
+            const active = item.id === selected.id;
             return (
-              <div
-                key={cert.id}
-                className={`rounded-2xl border p-6 flex flex-col justify-between transition-all duration-300 hover:scale-[1.01] ${
-                  isDark 
-                    ? 'bg-slate-900/60 border-slate-800 hover:border-emerald-500/50 shadow-xl shadow-black/20' 
-                    : 'bg-white border-slate-200 hover:border-emerald-400 shadow-md shadow-slate-200/50'
+              <button
+                key={item.id}
+                onClick={() => setSelectedId(item.id)}
+                className={`rounded-[16px] p-4 sm:p-5 text-left transition-all flex flex-col justify-between min-h-[115px] cursor-pointer ${
+                  active
+                    ? 'bg-[#EAE2FF] ring-2 ring-[#7C65FF]'
+                    : 'bg-[#F3F3F3] hover:bg-[#EAEAEA]'
                 }`}
               >
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  {item.logoUrl ? (
+                    <img
+                      src={item.logoUrl}
+                      alt={item.name}
+                      className="w-8 h-8 rounded-lg object-contain bg-white p-1"
+                    />
+                  ) : (
+                    <span className="w-8 h-8 rounded-lg bg-white flex items-center justify-center">
+                      <Award className="w-4 h-4 text-[#0E0E0E]" />
+                    </span>
+                  )}
+                  <span className="text-[10px] font-mono text-[#6B6B6B]">{item.badge}</span>
+                </div>
+
                 <div>
-                  {/* Top Credential Info */}
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                        isSecurity 
-                          ? 'bg-purple-500/15 text-purple-400 border border-purple-500/30' 
-                          : isQa 
-                          ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
-                          : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                      }`}>
-                        {isSecurity ? <Lock className="w-5 h-5" /> : isQa ? <CheckCircle2 className="w-5 h-5" /> : <Award className="w-5 h-5" />}
-                      </div>
-
-                      <div>
-                        <h3 className="font-display font-bold text-lg tracking-tight">
-                          {cert.name}
-                        </h3>
-                        {/* Unboxed Metadata (Zero pill discipline) */}
-                        <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mt-0.5">
-                          <span className="font-medium text-emerald-400">{cert.issuer}</span>
-                          <span aria-hidden="true" className="text-slate-600">·</span>
-                          <span>{cert.issueDate}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Verified Status Tag */}
-                    <div className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-800/60 px-2 py-0.5 rounded shrink-0">
-                      <ShieldCheck className="w-3 h-3" />
-                      <span>Verified</span>
-                    </div>
+                  <div className="font-display font-semibold text-sm text-[#0E0E0E] leading-snug line-clamp-1">
+                    {item.name}
                   </div>
-
-                  {/* Description */}
-                  <p className={`text-xs sm:text-sm leading-relaxed mb-4 ${
-                    isDark ? 'text-slate-300' : 'text-slate-600'
-                  }`}>
-                    {cert.description}
-                  </p>
-
-                  {/* Syllabus / Skills Evaluated */}
-                  <div className="space-y-1.5 mb-5">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                      Verified Competencies:
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {cert.skillsCovered.map((skill, idx) => (
-                        <span
-                          key={idx}
-                          className={`text-xs px-2.5 py-1 rounded-lg border ${
-                            isDark 
-                              ? 'bg-slate-950/60 border-slate-800 text-slate-300' 
-                              : 'bg-slate-50 border-slate-200 text-slate-700'
-                          }`}
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="text-[11px] text-[#6B6B6B] line-clamp-1 mt-0.5">
+                    {item.subtitle}
                   </div>
                 </div>
-
-                {/* Footer: Credential ID Copy & Verification */}
-                <div className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 text-xs font-mono ${
-                  isDark ? 'border-slate-800/80 text-slate-400' : 'border-slate-200 text-slate-600'
-                }`}>
-                  <div className="flex items-center gap-2">
-                    <span>ID: {cert.credentialId}</span>
-                    <button
-                      onClick={() => handleCopyId(cert.id, cert.credentialId)}
-                      aria-label="Copy credential ID"
-                      className="p-1 hover:text-white transition-colors"
-                    >
-                      {copiedId === cert.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Award className="w-3.5 h-3.5 text-cyan-400" />}
-                    </button>
-                  </div>
-
-                  <a
-                    href={cert.verificationUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
-                  >
-                    <span>Official Registry</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-
-              </div>
+              </button>
             );
           })}
         </div>
+      </div>
 
+      {/* Bottom Impact Quote Strip (matches Camille Roux quote block) */}
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="lg:col-span-4 rounded-[18px] bg-[#F3F3F3] p-5 flex flex-col justify-between">
+          <div className="text-xs font-medium text-[#6B6B6B] mb-2">Education &amp; Foundation</div>
+          <div>
+            <div className="font-display font-semibold text-lg text-[#0E0E0E]">
+              B.Sc. in Computer Science &amp; Engineering
+            </div>
+            <div className="text-xs text-[#6B6B6B] mt-1">
+              Bangladesh University · Core Algorithms, Security &amp; Software Engineering
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-8 rounded-[18px] bg-[#EAE2FF] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <p className="font-display font-medium text-xl sm:text-2xl text-[#0E0E0E] leading-snug">
+            &ldquo;Quality isn&apos;t an afterthought before deploy —{' '}
+            <span className="bg-[#3D298A] text-white px-2 py-0.5 rounded-md">
+              it&apos;s engineered into every commit
+            </span>{' '}
+            with deterministic automation and offensive security.&rdquo;
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="rounded-xl bg-white p-3.5">
+              <div className="text-[11px] text-[#6B6B6B]">Production Leakage</div>
+              <div className="font-display font-semibold text-2xl text-[#2D1E6B] mt-0.5">
+                <RollingNumber value="−20%" />
+              </div>
+              <div className="text-[11px] text-[#6B6B6B]">8-engineer QA team OKRs</div>
+            </div>
+            <div className="rounded-xl bg-white p-3.5">
+              <div className="text-[11px] text-[#6B6B6B]">Automated Coverage</div>
+              <div className="font-display font-semibold text-2xl text-[#2D1E6B] mt-0.5">
+                <RollingNumber value="85%" />
+              </div>
+              <div className="text-[11px] text-[#6B6B6B]">up from 60% at DEVxHUB</div>
+            </div>
+            <div className="rounded-xl bg-white p-3.5">
+              <div className="text-[11px] text-[#6B6B6B]">Prompt Injection Defense</div>
+              <div className="font-display font-semibold text-2xl text-[#2D1E6B] mt-0.5">
+                <RollingNumber value="98.5%" />
+              </div>
+              <div className="text-[11px] text-[#6B6B6B]">caught across LLM evals</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

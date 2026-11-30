@@ -1,193 +1,168 @@
-import React, { useState } from 'react';
-import { X, Github, ExternalLink, Check, Copy, Layers, Cpu, ShieldCheck } from 'lucide-react';
+import React from 'react';
+import { X, Github, ExternalLink, CheckCircle2, Layers, Cpu, Code2 } from 'lucide-react';
 import { Project } from '../types';
 
 interface ProjectDetailModalProps {
   project: Project | null;
-  isDark: boolean;
   onClose: () => void;
 }
 
-export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, isDark, onClose }) => {
-  const [copied, setCopied] = useState(false);
-
+export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
+  project,
+  onClose,
+}) => {
   if (!project) return null;
 
-  const handleCopyCode = () => {
-    if (project.codeSnippet?.code) {
-      navigator.clipboard.writeText(project.codeSnippet.code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-fadeIn"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm"
       onClick={onClose}
     >
-      <div 
-        className={`relative w-full max-w-3xl rounded-2xl border shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col ${
-          isDark ? 'bg-slate-900 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
-        }`}
+      <div
+        className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[22px] bg-white text-[#0E0E0E] shadow-2xl border border-black/10"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
-        <div className={`p-5 sm:p-6 border-b flex items-start justify-between gap-4 ${
-          isDark ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200'
-        }`}>
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-1">
-              <span>{project.categoryLabel}</span>
-              <span aria-hidden="true">·</span>
-              <span>@mejbaurbahar Architecture</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold font-display tracking-tight">
-              {project.title}
-            </h3>
+        {/* Top Bar */}
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-4 bg-white/95 backdrop-blur-md border-b border-black/10">
+          <div className="flex items-center gap-2.5">
+            <span className="px-3 py-1 rounded-full bg-[#CDBBFF] text-[#0E0E0E] text-xs font-semibold">
+              {project.categoryLabel}
+            </span>
           </div>
-
           <button
             onClick={onClose}
-            aria-label="Close details"
-            className={`p-2 rounded-xl transition-colors shrink-0 ${
-              isDark ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            aria-label="Close modal"
+            className="w-9 h-9 rounded-full bg-[#F3F3F3] hover:bg-[#0E0E0E] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Modal Scrollable Body */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-6">
-          
-          {/* Overview */}
+        <div className="p-6 sm:p-8 space-y-6">
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
-              Overview & Problem Statement
-            </h4>
-            <p className={`text-sm sm:text-base leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+            <h2 className="font-display font-semibold text-2xl sm:text-4xl text-[#0E0E0E] leading-tight mb-3">
+              {project.title}
+            </h2>
+            <p className="text-sm sm:text-base text-[#4B4B4B] leading-relaxed">
               {project.fullDescription}
             </p>
           </div>
 
-          {/* Key Metrics Grid */}
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">
-              Verified Production Metrics
-            </h4>
+          {/* Metrics Row */}
+          {project.metrics.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {project.metrics.map((metric, i) => (
-                <div 
-                  key={i} 
-                  className={`p-3 rounded-xl border ${
-                    isDark ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+              {project.metrics.map((m, idx) => (
+                <div
+                  key={m.label}
+                  className={`rounded-2xl p-4 ${
+                    idx === 0
+                      ? 'bg-[#FFE36E]'
+                      : idx === 1
+                      ? 'bg-[#B9DCFF]'
+                      : 'bg-[#FFB3D1]'
                   }`}
                 >
-                  <div className="text-lg font-bold font-mono text-cyan-400 tabular-nums">
-                    {metric.value}
+                  <div className="text-[11px] font-medium text-[#0E0E0E]/70 mb-1">
+                    {m.label}
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">
-                    {metric.label}
+                  <div className="font-display font-semibold text-lg text-[#0E0E0E]">
+                    {m.value}
                   </div>
                 </div>
               ))}
             </div>
+          )}
+
+          {/* Architecture & Features */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-[#F3F3F3] p-5">
+              <div className="flex items-center gap-2 font-display font-semibold text-base text-[#0E0E0E] mb-3">
+                <Layers className="w-4 h-4" />
+                <span>Architecture</span>
+              </div>
+              <ul className="space-y-2">
+                {project.architectureDetails.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-[#333333]">
+                    <CheckCircle2 className="w-4 h-4 text-[#0E0E0E] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-[#F3F3F3] p-5">
+              <div className="flex items-center gap-2 font-display font-semibold text-base text-[#0E0E0E] mb-3">
+                <Cpu className="w-4 h-4" />
+                <span>Key Capabilities</span>
+              </div>
+              <ul className="space-y-2">
+                {project.features.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-[#333333]">
+                    <CheckCircle2 className="w-4 h-4 text-[#0E0E0E] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* Architecture Details */}
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
-              Architectural Highlights & Standards
-            </h4>
-            <ul className="space-y-2 text-xs sm:text-sm">
-              {project.architectureDetails.map((detail, i) => (
-                <li key={i} className="flex items-start gap-2.5">
-                  <span className="text-cyan-400 font-bold mt-0.5">✓</span>
-                  <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>{detail}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Code Snippet if present */}
+          {/* Code Snippet */}
           {project.codeSnippet && (
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono text-slate-400">
-                  {project.codeSnippet.filename}
+            <div className="rounded-2xl bg-[#0E0E0E] text-white p-5 overflow-hidden">
+              <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+                <div className="flex items-center gap-2 text-xs font-mono text-white/70">
+                  <Code2 className="w-4 h-4 text-[#FFE36E]" />
+                  <span>{project.codeSnippet.filename}</span>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-mono text-[#CDBBFF]">
+                  {project.codeSnippet.language}
                 </span>
-                <button
-                  onClick={handleCopyCode}
-                  className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md border transition-colors ${
-                    isDark 
-                      ? 'border-slate-700 bg-slate-800 text-slate-300 hover:text-white' 
-                      : 'border-slate-300 bg-slate-100 text-slate-700 hover:text-black'
-                  }`}
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Copied' : 'Copy Code'}</span>
-                </button>
               </div>
-
-              <div className="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 p-4 font-mono text-xs text-slate-200 overflow-x-auto leading-relaxed">
-                <pre><code>{project.codeSnippet.code}</code></pre>
-              </div>
+              <pre className="text-xs font-mono text-white/90 overflow-x-auto leading-relaxed">
+                <code>{project.codeSnippet.code}</code>
+              </pre>
             </div>
           )}
 
-          {/* Tags (Zero-pill text format with typographic separator) */}
-          <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-slate-400">
-            <span className="font-semibold text-slate-300">Stack:</span>
-            {project.tags.map((tag, idx) => (
-              <React.Fragment key={idx}>
-                <span className="text-cyan-400">{tag}</span>
-                {idx < project.tags.length - 1 && <span className="text-slate-600">·</span>}
-              </React.Fragment>
-            ))}
+          {/* Tags & Links */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-black/10">
+            <div className="flex flex-wrap gap-1.5">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3 py-1 rounded-full bg-[#F3F3F3] text-xs font-medium text-[#0E0E0E]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F3F3F3] hover:bg-[#E5E5E5] text-xs font-semibold text-[#0E0E0E] transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                  <span>Source</span>
+                </a>
+              )}
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0E0E0E] hover:bg-[#2A2A2A] text-xs font-semibold text-white transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Live Link</span>
+                </a>
+              )}
+            </div>
           </div>
-
         </div>
-
-        {/* Modal Footer Links */}
-        <div className={`p-4 sm:p-5 border-t flex items-center justify-between gap-3 ${
-          isDark ? 'bg-slate-950/80 border-slate-800' : 'bg-slate-50 border-slate-200'
-        }`}>
-          <div className="flex items-center gap-3">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white hover:bg-slate-700 transition-colors"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>GitHub Repository</span>
-              </a>
-            )}
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-400 hover:underline"
-              >
-                <span>Live Extension / Docs</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            )}
-          </div>
-
-          <button
-            onClick={onClose}
-            className={`px-4 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-              isDark ? 'border-slate-700 hover:bg-slate-800 text-slate-300' : 'border-slate-300 hover:bg-slate-100 text-slate-700'
-            }`}
-          >
-            Close
-          </button>
-        </div>
-
       </div>
     </div>
   );

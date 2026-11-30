@@ -1,191 +1,177 @@
 import React, { useState } from 'react';
-import { ShieldCheck, FileText, Send, Menu, X, Sun, Moon } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { motion, AnimatePresence } from 'motion/react';
+import { Menu, X } from 'lucide-react';
+import { NICO_SPRING, RollButton } from './NicoMotion';
+
+export type PageId = 'home' | 'work' | 'studio' | 'news';
 
 interface NavbarProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
-  onOpenResume: () => void;
+  activePage: PageId;
+  onNavigate: (page: PageId) => void;
   onOpenContact: () => void;
+  onOpenResume: () => void;
 }
 
+const NAV_ITEMS: { id: PageId; label: string; color: string }[] = [
+  { id: 'home', label: 'Home', color: '#CDBBFF' },
+  { id: 'work', label: 'Work', color: '#FFE36E' },
+  { id: 'studio', label: 'Studio', color: '#FFB3D1' },
+  { id: 'news', label: 'News', color: '#A8D8FF' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({
-  isDark,
-  onToggleTheme,
-  onOpenResume,
+  activePage,
+  onNavigate,
   onOpenContact,
+  onOpenResume,
 }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNav = (page: PageId) => {
+    setMobileOpen(false);
+    onNavigate(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <header className={`sticky top-0 z-40 transition-colors duration-200 ${
-      isDark 
-        ? 'bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 text-slate-100' 
-        : 'bg-white/85 backdrop-blur-md border-b border-slate-200 text-slate-900'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        
-        {/* Zone 1: Single text element Brand Zone */}
-        <a 
-          href="#" 
-          className="flex items-center gap-2 group text-base sm:text-lg font-bold tracking-tight"
+    <motion.header
+      initial={{ y: -52, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ ...NICO_SPRING, delay: 0.08 }}
+      className="fixed top-[6px] sm:top-[8px] left-1/2 -translate-x-1/2 z-50"
+    >
+      {/* Dynamic Island Notch attached to the top bezel */}
+      <motion.nav
+        aria-label="Main"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        layout
+        transition={{ duration: 0.4, ease: [0.16, 0.84, 0.24, 1] }}
+        className="flex items-center gap-2 sm:gap-2.5 bg-[#0E0E0E] text-white px-2.5 sm:px-3 h-[48px] sm:h-[50px] rounded-b-[20px] shadow-[0_8px_28px_rgba(0,0,0,0.22)]"
+      >
+        {/* Avatar + Wordmark */}
+        <button
+          onClick={() => handleNav('home')}
+          aria-label="fagun™, home"
+          className="flex items-center gap-2 pr-1 cursor-pointer group shrink-0"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 via-indigo-500 to-fuchsia-500 p-0.5 flex items-center justify-center shadow-sm shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-            <div className={`w-full h-full rounded-[6px] flex items-center justify-center ${isDark ? 'bg-slate-950' : 'bg-white'}`}>
-              <ShieldCheck className="w-4 h-4 text-cyan-500" />
-            </div>
-          </div>
-          <span className="font-display tracking-tight bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent group-hover:opacity-90">
-            {PERSONAL_INFO.name}
+          <motion.img
+            whileHover={{ rotate: -8, scale: 1.08 }}
+            transition={NICO_SPRING}
+            src="Assets/Icons/profile-hero.png"
+            alt="Mejbaur Bahar Fagun"
+            className="w-7 h-7 rounded-full object-cover bg-[#FFE36E]"
+          />
+          <span className="font-display font-bold text-sm sm:text-[15px] tracking-tight text-white">
+            fagun<sup className="text-[9px] font-medium text-white/60 ml-0.5">™</sup>
           </span>
-        </a>
+        </button>
 
-        {/* Zone 2: Clean text navigation links (4-6 links, no static pill enclosures) */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-          <a 
-            href="#expertise" 
-            className={`transition-colors hover:text-cyan-400 relative py-1 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-cyan-500 after:scale-x-0 hover:after:scale-x-100 after:transition-transform ${isDark ? 'text-slate-300' : 'text-slate-600'}`}
-          >
-            Expertise
-          </a>
-          <a 
-            href="#interactive-lab" 
-            className={`transition-colors hover:text-cyan-400 relative py-1 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-cyan-500 after:scale-x-0 hover:after:scale-x-100 after:transition-transform ${isDark ? 'text-slate-300' : 'text-slate-600'}`}
-          >
-            Live Test Lab
-          </a>
-          <a 
-            href="#projects" 
-            className={`transition-colors hover:text-cyan-400 relative py-1 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-cyan-500 after:scale-x-0 hover:after:scale-x-100 after:transition-transform ${isDark ? 'text-slate-300' : 'text-slate-600'}`}
-          >
-            Projects
-          </a>
-          <a 
-            href="#credentials" 
-            className={`transition-colors hover:text-cyan-400 relative py-1 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-cyan-500 after:scale-x-0 hover:after:scale-x-100 after:transition-transform ${isDark ? 'text-slate-300' : 'text-slate-600'}`}
-          >
-            Certifications
-          </a>
-          <a 
-            href="#experience" 
-            className={`transition-colors hover:text-cyan-400 relative py-1 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-cyan-500 after:scale-x-0 hover:after:scale-x-100 after:transition-transform ${isDark ? 'text-slate-300' : 'text-slate-600'}`}
-          >
-            Experience
-          </a>
-          <a 
-            href="#sqatesting-platform" 
-            className={`transition-colors hover:text-cyan-400 relative py-1 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-cyan-500 after:scale-x-0 hover:after:scale-x-100 after:transition-transform ${isDark ? 'text-slate-300' : 'text-slate-600'}`}
-          >
-            SQATesting.com
-          </a>
-        </nav>
-
-        {/* Zone 3: 1-2 primary actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Theme switcher */}
-          <button
-            onClick={onToggleTheme}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className={`p-2 rounded-lg text-sm transition-colors ${
-              isDark 
-                ? 'text-slate-400 hover:text-amber-400 hover:bg-slate-800/80' 
-                : 'text-slate-600 hover:text-amber-600 hover:bg-slate-100'
-            }`}
-          >
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-
-          {/* Resume Modal trigger */}
-          <button
-            onClick={onOpenResume}
-            className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
-              isDark
-                ? 'border-slate-700 bg-slate-900/60 hover:bg-slate-800 text-slate-200'
-                : 'border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800'
-            }`}
-          >
-            <FileText className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Resume</span>
-          </button>
-
-          {/* Primary CTA button */}
-          <button
-            onClick={onOpenContact}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-sm shadow-cyan-500/25 transition-all whitespace-nowrap active:scale-95"
-          >
-            <Send className="w-3.5 h-3.5" />
-            <span>Consultation</span>
-          </button>
-
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-            className={`md:hidden p-2 rounded-lg ${isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-700 hover:bg-slate-100'}`}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+        {/* Desktop: 4 Colored Dots at rest -> Expands to Home / Work / Studio / News on hover */}
+        <div className="hidden md:flex items-center px-1">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activePage === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleNav(item.id)}
+                title={item.label}
+                className={`relative flex items-center justify-center rounded-full transition-all duration-300 cursor-pointer ${
+                  hovered
+                    ? `px-2.5 py-1 gap-1.5 ${
+                        isActive ? 'bg-white/15 text-white' : 'text-white/75 hover:text-white'
+                      }`
+                    : 'px-1.5 py-1'
+                }`}
+              >
+                <span
+                  className={`rounded-full transition-all duration-300 ${
+                    isActive && !hovered ? 'w-2.5 h-2.5 scale-110' : 'w-2 h-2'
+                  }`}
+                  style={{ backgroundColor: item.color }}
+                />
+                <AnimatePresence initial={false}>
+                  {hovered && (
+                    <motion.span
+                      initial={{ width: 0, opacity: 0 }}
+                      animate={{ width: 'auto', opacity: 1 }}
+                      exit={{ width: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: [0.16, 0.84, 0.24, 1] }}
+                      className="overflow-hidden whitespace-nowrap text-xs font-medium"
+                    >
+                      {item.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </button>
+            );
+          })}
         </div>
-      </div>
 
-      {/* Mobile navigation dropdown */}
-      {mobileMenuOpen && (
-        <div className={`md:hidden border-b px-4 py-3 space-y-2 ${isDark ? 'bg-slate-900/95 border-slate-800' : 'bg-white border-slate-200'}`}>
-          <a
-            href="#expertise"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block px-3 py-2 rounded-md text-sm font-medium ${isDark ? 'text-slate-200 hover:bg-slate-800' : 'text-slate-800 hover:bg-slate-100'}`}
+        {/* Mobile Menu Toggle */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle Menu"
+          className="md:hidden p-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+        >
+          {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
+
+        {/* Rolling Let's Talk Pill */}
+        <RollButton
+          variant="white"
+          onClick={() => {
+            setMobileOpen(false);
+            onOpenContact();
+          }}
+          className="px-3 sm:px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-nico-dot" />
+            <span>Let&apos;s talk</span>
+          </span>
+        </RollButton>
+      </motion.nav>
+
+      {/* Mobile Dropdown Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.96 }}
+            transition={NICO_SPRING}
+            className="md:hidden mt-2 bg-[#0E0E0E] text-white rounded-2xl p-3 border border-white/10 shadow-2xl flex flex-col gap-1 min-w-[220px]"
           >
-            Expertise
-          </a>
-          <a
-            href="#interactive-lab"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block px-3 py-2 rounded-md text-sm font-medium ${isDark ? 'text-slate-200 hover:bg-slate-800' : 'text-slate-800 hover:bg-slate-100'}`}
-          >
-            Live Test Lab
-          </a>
-          <a
-            href="#projects"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block px-3 py-2 rounded-md text-sm font-medium ${isDark ? 'text-slate-200 hover:bg-slate-800' : 'text-slate-800 hover:bg-slate-100'}`}
-          >
-            Projects
-          </a>
-          <a
-            href="#credentials"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block px-3 py-2 rounded-md text-sm font-medium ${isDark ? 'text-slate-200 hover:bg-slate-800' : 'text-slate-800 hover:bg-slate-100'}`}
-          >
-            Certifications
-          </a>
-          <a
-            href="#experience"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block px-3 py-2 rounded-md text-sm font-medium ${isDark ? 'text-slate-200 hover:bg-slate-800' : 'text-slate-800 hover:bg-slate-100'}`}
-          >
-            Experience
-          </a>
-          <a
-            href="#sqatesting-platform"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`block px-3 py-2 rounded-md text-sm font-medium ${isDark ? 'text-slate-200 hover:bg-slate-800' : 'text-slate-800 hover:bg-slate-100'}`}
-          >
-            SQATesting.com
-          </a>
-          <div className="pt-2 border-t border-slate-700/50 flex gap-2">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => handleNav(item.id)}
+                className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-left ${
+                  activePage === item.id ? 'bg-white/15' : 'hover:bg-white/10'
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
+                  {item.label}
+                </span>
+                <span className="text-white/40 text-xs">↗</span>
+              </button>
+            ))}
             <button
               onClick={() => {
-                setMobileMenuOpen(false);
+                setMobileOpen(false);
                 onOpenResume();
               }}
-              className="flex-1 py-2 text-center text-xs font-medium rounded-lg border border-slate-700 bg-slate-800 text-slate-200"
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-medium text-left border-t border-white/10 mt-1 pt-2.5"
             >
-              View Full Resume
+              <span>Download CV</span>
+              <span className="text-white/40 text-xs">PDF</span>
             </button>
-          </div>
-        </div>
-      )}
-    </header>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };
