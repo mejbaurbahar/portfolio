@@ -123,6 +123,7 @@ export default function App() {
       <StartProjectModal
         isOpen={isContactModalOpen}
         onClose={() => setIsContactModalOpen(false)}
+        onNavigate={setActivePage}
       />
     </div>
   );
