@@ -16,7 +16,7 @@ const VENTURE_BG: Record<string, string> = {
 
 export const FoundedSection: React.FC = () => {
   return (
-    <section id="founded" className="nico-section px-5 sm:px-8 md:px-10 py-10 sm:py-14">
+    <section id="founded" className="nico-section cv-auto px-5 sm:px-8 md:px-10 py-10 sm:py-14">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
         <div className="flex items-start gap-2">
           <h2 className="font-display font-semibold text-4xl sm:text-5xl md:text-[64px] leading-[0.95] text-[#0E0E0E]">

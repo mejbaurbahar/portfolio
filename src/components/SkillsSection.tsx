@@ -59,7 +59,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ onOpenContact }) =
   };
 
   return (
-    <section id="skills" className="nico-frame px-5 sm:px-8 md:px-10 py-8 sm:py-12">
+    <section id="skills" className="nico-frame cv-auto px-5 sm:px-8 md:px-10 py-8 sm:py-12">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
         <div className="flex items-start gap-2">

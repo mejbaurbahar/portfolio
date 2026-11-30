@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { motion, useScroll, useTransform, useInView, MotionValue } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 
 export const NICO_SPRING = {
   type: 'spring' as const,
@@ -122,50 +122,22 @@ export const RollingNumber: React.FC<RollingNumberProps> = ({ value, className =
 };
 
 /**
- * Word-by-word scroll-linked opacity reveal matching nicotm.framer.website's studio statement.
+ * Smooth GPU-composited statement reveal on scroll.
  */
-interface WordProps {
-  word: string;
-  progress: MotionValue<number>;
-  range: [number, number];
-}
-
-const ScrollWord: React.FC<WordProps> = ({ word, progress, range }) => {
-  const opacity = useTransform(progress, range, [0.22, 1]);
-  return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.24em]">
-      {word}
-    </motion.span>
-  );
-};
-
 export const ScrollRevealStatement: React.FC<{ text: string; className?: string }> = ({
   text,
   className = '',
 }) => {
-  const containerRef = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 0.88', 'center 0.42'],
-  });
-
-  const words = text.split(' ');
-
   return (
-    <p ref={containerRef} className={className}>
-      {words.map((word, i) => {
-        const start = i / words.length;
-        const end = start + 1 / words.length;
-        return (
-          <ScrollWord
-            key={`${word}-${i}`}
-            word={word}
-            progress={scrollYProgress}
-            range={[start, end]}
-          />
-        );
-      })}
-    </p>
+    <motion.p
+      initial={{ opacity: 0.25, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.65, ease: NICO_EASE }}
+      className={className}
+    >
+      {text}
+    </motion.p>
   );
 };
 

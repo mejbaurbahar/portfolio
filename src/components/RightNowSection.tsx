@@ -1,19 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { NICO_SPRING } from './NicoMotion';
 
 interface RightNowSectionProps {
   onOpenContact: () => void;
 }
-
-const MONTHS = [
-  { name: 'Dec', status: 'Open', free: true },
-  { name: 'Jan', status: 'Next', free: true },
-  { name: 'Feb', status: 'Free', free: true },
-  { name: 'Mar', status: 'Free', free: true },
-  { name: 'Apr', status: 'Booked', free: false },
-  { name: 'May', status: 'Free', free: true },
-];
 
 const DESK_ITEMS = [
   { title: 'Fagun MCP v2 Autonomous Browser Engine', status: 'Active Development · Release 2026' },
@@ -23,7 +14,25 @@ const DESK_ITEMS = [
 
 export const RightNowSection: React.FC<RightNowSectionProps> = ({ onOpenContact }) => {
   const [deskIdx, setDeskIdx] = useState(0);
-  const [clock, setClock] = useState('9:58 PM');
+  const [clock, setClock] = useState('10:00 PM');
+
+  const months = useMemo(() => {
+    const now = new Date();
+    const dhakaNow = new Date(
+      now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka' })
+    );
+    const list = [];
+    for (let i = 0; i < 6; i++) {
+      const d = new Date(dhakaNow.getFullYear(), dhakaNow.getMonth() + i, 1);
+      const name = d.toLocaleString('en-US', { month: 'short' });
+      list.push({
+        name,
+        isCurrent: i === 0,
+        status: i === 0 ? 'Current' : i === 1 ? 'Next' : 'Open',
+      });
+    }
+    return list;
+  }, []);
 
   useEffect(() => {
     const update = () => {
@@ -37,7 +46,7 @@ export const RightNowSection: React.FC<RightNowSectionProps> = ({ onOpenContact 
           })
         );
       } catch {
-        setClock('9:58 PM');
+        setClock('10:00 PM');
       }
     };
     update();
@@ -46,42 +55,36 @@ export const RightNowSection: React.FC<RightNowSectionProps> = ({ onOpenContact 
   }, []);
 
   return (
-    <section id="right-now" className="nico-section px-5 sm:px-8 md:px-10 py-10 sm:py-14">
+    <section id="right-now" className="nico-section cv-auto px-5 sm:px-8 md:px-10 py-10 sm:py-14">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <h2 className="font-display font-semibold text-4xl sm:text-5xl md:text-[56px] leading-[0.95] text-[#0E0E0E]">
           Right now
         </h2>
         <span className="text-xs sm:text-sm text-[#6B6B6B]">
-          5 of 6 upcoming slots open · Remote worldwide
+          All 6 upcoming slots open · Remote worldwide
         </span>
       </div>
 
-      {/* Month Availability Strip matching nicotm.framer.website */}
+      {/* Dynamic 6-Month Availability Strip starting from current Dhaka month */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-4">
-        {MONTHS.map((m, idx) => (
+        {months.map((m, idx) => (
           <motion.button
             key={m.name}
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.2 }}
             whileHover={{ y: -3 }}
-            transition={{ ...NICO_SPRING, delay: idx * 0.04 }}
+            transition={{ ...NICO_SPRING, delay: idx * 0.03 }}
             onClick={onOpenContact}
             className={`rounded-2xl p-4 text-left transition-colors cursor-pointer ${
-              m.status === 'Next'
+              m.isCurrent
                 ? 'bg-[#FFE36E] text-[#0E0E0E]'
-                : m.free
-                ? 'bg-[#F3F3F3] hover:bg-[#EAEAEA] text-[#0E0E0E]'
-                : 'bg-[#F3F3F3]/60 text-[#6B6B6B]'
+                : 'bg-[#F3F3F3] hover:bg-[#EAEAEA] text-[#0E0E0E]'
             }`}
           >
             <div className="flex items-center justify-between mb-3">
               <span className="font-display font-semibold text-lg">{m.name}</span>
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  m.free ? 'bg-[#22C55E] animate-nico-dot' : 'bg-black/20'
-                }`}
-              />
+              <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-nico-dot" />
             </div>
             <div className="text-xs font-medium">{m.status}</div>
           </motion.button>

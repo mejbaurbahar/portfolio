@@ -102,7 +102,7 @@ export const InteractiveLab: React.FC = () => {
   }, [testsCount, avgSeconds, shards, deploysPerWeek]);
 
   return (
-    <section id="lab" className="nico-section px-5 sm:px-8 md:px-10 py-10 sm:py-14">
+    <section id="lab" className="nico-section cv-auto px-5 sm:px-8 md:px-10 py-10 sm:py-14">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
         <div className="flex items-start gap-2">

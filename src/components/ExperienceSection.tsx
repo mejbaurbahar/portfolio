@@ -14,7 +14,7 @@ export const ExperienceSection: React.FC = () => {
   const activeExp = EXPERIENCES.find((e) => e.id === activeExpId) || EXPERIENCES[0];
 
   return (
-    <section id="experience" className="nico-frame px-5 sm:px-8 md:px-10 py-8 sm:py-12 relative">
+    <section id="experience" className="nico-frame cv-auto px-5 sm:px-8 md:px-10 py-8 sm:py-12 relative">
       {/* Editorial Statement Header with Scroll Word Reveal & Floating Cursor Badges */}
       <div className="relative flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-8 sm:mb-12">
         <div className="relative max-w-4xl">

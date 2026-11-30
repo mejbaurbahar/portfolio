@@ -52,6 +52,12 @@
   background-color: #ffffff;
 }
 
+/* Skip off-screen layout/paint until scrolled near for fast initial load & smooth scroll */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
+}
+
 .nico-frame-dark {
   background-color: #0e0e0e;
 }
