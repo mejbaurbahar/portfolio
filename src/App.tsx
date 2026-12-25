@@ -1,4 +1,4 @@
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState, useCallback, Suspense, lazy } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Navbar, PageId } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -21,6 +21,8 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageId>('home');
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState<boolean>(false);
+
+  const closeContact = useCallback(() => setIsContactModalOpen(false), []);
 
   const handleOpenContact = () => {
     setIsContactModalOpen(true);
@@ -132,13 +134,13 @@ export default function App() {
           />
         )}
 
-        {isContactModalOpen && (
-          <StartProjectModal
-            isOpen={isContactModalOpen}
-            onClose={() => setIsContactModalOpen(false)}
-            onNavigate={setActivePage}
-          />
-        )}
+        {/* Always mounted so the close animation can play */}
+        <StartProjectModal
+          isOpen={isContactModalOpen}
+          onClose={closeContact}
+          onNavigate={setActivePage}
+          activePage={activePage}
+        />
       </Suspense>
     </div>
   );

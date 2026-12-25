@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { Check, Menu, X } from 'lucide-react';
 import { NICO_SPRING, RollButton } from './NicoMotion';
+import { useScrollStatus } from './useScrollStatus';
 
 export type PageId = 'home' | 'work' | 'studio' | 'news';
 
@@ -27,6 +28,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [hovered, setHovered] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [stretch, setStretch] = useState(0); // -5..5, follows the pointer
+  const { phase, progress, label, minutes, showNext } = useScrollStatus();
+  const live = phase !== 'idle';
 
   const handleNav = (page: PageId) => {
     setMobileOpen(false);
@@ -41,14 +45,21 @@ export const Navbar: React.FC<NavbarProps> = ({
       transition={{ ...NICO_SPRING, delay: 0.08 }}
       className="fixed top-[6px] sm:top-[8px] left-1/2 -translate-x-1/2 z-50"
     >
-      {/* Dynamic Island Notch attached to the top bezel */}
+      {/* Dynamic Island Notch attached to the top bezel: swells on hover, squishes on press */}
       <motion.nav
         aria-label="Main"
         onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        layout
-        transition={{ duration: 0.4, ease: [0.16, 0.84, 0.24, 1] }}
-        className="flex items-center gap-2 sm:gap-2.5 bg-[#0E0E0E] text-white px-2.5 sm:px-3 h-[48px] sm:h-[50px] rounded-b-[20px] shadow-[0_8px_28px_rgba(0,0,0,0.22)]"
+        onMouseLeave={() => { setHovered(false); setStretch(0); }}
+        onPointerMove={(e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = e.currentTarget.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          setStretch(Math.round(Math.sign(x) * Math.min(1, Math.abs(x) * 2) ** 2 * 5));
+        }}
+        animate={{ height: hovered ? 54 : 50, paddingLeft: 12 + Math.max(0, -stretch), paddingRight: 12 + Math.max(0, stretch) }}
+        whileTap={{ scaleX: 0.975 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 14 }}
+        className="nico-notch relative flex items-center gap-2 sm:gap-2.5 bg-[#0E0E0E] text-white rounded-b-[20px] shadow-[0_8px_28px_rgba(0,0,0,0.22)] w-max max-w-[calc(100vw-48px)]"
       >
         {/* Avatar + Wordmark */}
         <button
@@ -63,10 +74,50 @@ export const Navbar: React.FC<NavbarProps> = ({
             alt="Mejbaur Bahar Fagun"
             className="w-7 h-7 rounded-full object-cover bg-[#FFE36E]"
           />
-          <span className="font-display font-bold text-sm sm:text-[15px] tracking-tight text-white">
-            fagun<sup className="text-[9px] font-medium text-white/60 ml-0.5">™</sup>
-          </span>
+          <AnimatePresence initial={false}>
+            {!live && (
+              <motion.span
+                initial={{ width: 0, opacity: 0, y: -12 }}
+                animate={{ width: 'auto', opacity: 1, y: 0 }}
+                exit={{ width: 0, opacity: 0, y: -12 }}
+                transition={{ type: 'spring', stiffness: 240, damping: 24 }}
+                className="overflow-hidden whitespace-nowrap font-display font-bold text-sm sm:text-[15px] tracking-tight text-white"
+              >
+                fagun<sup className="text-[9px] font-medium text-white/60 ml-0.5">™</sup>
+              </motion.span>
+            )}
+          </AnimatePresence>
         </button>
+
+        {/* Scroll status: progress ring, then "All read", then the next step */}
+        <AnimatePresence initial={false}>
+          {live && (
+            <motion.button
+              initial={{ width: 0, opacity: 0, y: 12 }}
+              animate={{ width: 'auto', opacity: 1, y: 0 }}
+              exit={{ width: 0, opacity: 0, y: -12 }}
+              transition={{ type: 'spring', stiffness: 240, damping: 24 }}
+              onClick={() => (showNext ? onOpenContact() : window.scrollTo({ top: 0, behavior: 'smooth' }))}
+              aria-label={showNext ? 'Next: start a project' : 'Back to top'}
+              className="flex items-center gap-2 min-w-0 overflow-hidden whitespace-nowrap text-xs sm:text-[13px] cursor-pointer"
+            >
+              {phase === 'done' && !showNext ? (
+                <span className="w-5 h-5 rounded-full bg-[#22C55E] flex items-center justify-center shrink-0">
+                  <Check className="w-3 h-3 text-[#0E0E0E]" strokeWidth={3} />
+                </span>
+              ) : (
+                <svg viewBox="0 0 20 20" className="w-5 h-5 -rotate-90 shrink-0" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8" fill="none" stroke="#FFFFFF" strokeOpacity="0.2" strokeWidth="2.5" />
+                  <circle cx="10" cy="10" r="8" fill="none" stroke="#CDBBFF" strokeWidth="2.5" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - progress} />
+                </svg>
+              )}
+              <span className="font-semibold">{showNext ? 'Next' : phase === 'done' ? 'All read' : label}</span>
+              {(showNext || phase === 'reading') && (
+                <span className="text-white/60 hidden sm:inline">{showNext ? 'Start a project' : `${minutes} min left`}</span>
+              )}
+            </motion.button>
+          )}
+        </AnimatePresence>
 
         {/* Desktop: 4 Colored Dots at rest -> Expands to Home / Work / Studio / News on hover */}
         <div className="hidden md:flex items-center px-1">
@@ -97,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       initial={{ width: 0, opacity: 0 }}
                       animate={{ width: 'auto', opacity: 1 }}
                       exit={{ width: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: [0.16, 0.84, 0.24, 1] }}
+                      transition={{ type: 'spring', stiffness: 240, damping: 24 }}
                       className="overflow-hidden whitespace-nowrap text-xs font-medium"
                     >
                       {item.label}
