@@ -4,7 +4,7 @@
 
 - **Full Name**: Mejbaur Bahar Fagun
 - **Known As**: Mejbaur Bahar, Fagun
-- **Current Role**: Senior SQA Engineer & Product Manager (LLM/TTS) at SOFOF Tech
+- **Current Role**: Senior SQA Engineer & Product Manager (LLM/TTS) at SOFOF Tech; Project Manager at Nerja AI (https://nerja.ai)
 - **Primary Expertise**: Senior SDET, Test Automation Architecture, AppSec / Penetration Testing, AI/LLM Quality Evaluation
 - **Experience**: 6+ Years
 - **Location**: Dhaka, Bangladesh · Working Remotely for SOFOF Tech (Jeddah, Saudi Arabia)
