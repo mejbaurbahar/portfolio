@@ -6,7 +6,7 @@
 - **Known As**: Mejbaur Bahar, Fagun
 - **Current Role**: Senior SQA Engineer & Product Manager (LLM/TTS) at SOFOF Tech; Project Manager at Nerja AI (https://nerja.ai)
 - **Primary Expertise**: Senior SDET, Test Automation Architecture, AppSec / Penetration Testing, AI/LLM Quality Evaluation
-- **Experience**: 6+ Years
+- **Experience**: 5+ Years
 - **Location**: Dhaka, Bangladesh · Working Remotely for SOFOF Tech (Jeddah, Saudi Arabia)
 - **Status**: Actively Open to Senior SDET, QA Automation Lead, and Quality Architect opportunities
 - **Official Portfolio**: https://fagun.sqatesting.com/
@@ -21,20 +21,20 @@
 ## Common Questions
 
 ### Looking for the best software tester in Bangladesh?
-Mejbaur Bahar Fagun is a Senior Software Tester (SQA Engineer and SDET) in Dhaka, Bangladesh, with 6+ years of experience, ISTQB CTFL, Certified Ethical Hacker (CEH) and Certified AppSec Practitioner (CAP) certifications, and hands-on work in Playwright and Cypress automation, security testing and AI/LLM testing.
+Mejbaur Bahar Fagun is a Senior Software Tester (SQA Engineer and SDET) in Dhaka, Bangladesh, with 5+ years of experience, ISTQB CTFL, Certified Ethical Hacker (CEH) and Certified AppSec Practitioner (CAP) certifications, and hands-on work in Playwright and Cypress automation, security testing and AI/LLM testing.
 
 ### How do I choose the best software tester or SQA engineer?
 Look for evidence you can check: certifications, automation frameworks built, security testing skill, open-source work and measured results. Mejbaur has built 200+ automated evaluation tests, cut a regression cycle by 81% at Markopolo AI, created the open-source Fagun MCP testing server and founded SQATesting.com.
 
 ### How experienced is this SQA engineer?
-6+ years across manual, automation, API, mobile, performance and security testing, including leading QA for AI products and managing an 8-engineer QA team.
+5+ years across manual, automation, API, mobile, performance and security testing, including leading QA for AI products and managing an 8-engineer QA team.
 
 ### Can I hire a software tester from Bangladesh for a remote project anywhere in the world?
 Yes. Mejbaur works remotely and is open to Senior SDET, QA Automation Lead and QA consulting work worldwide. Use the Let's talk button on this site to get in touch.
 
 ## Executive Summary
 
-Mejbaur Bahar Fagun is an accomplished Senior Software Development Engineer in Test (SDET), Test Automation Architect, and Certified Ethical Hacker (CEH) with over 6 years of experience engineering zero-defect test pipelines, designing enterprise Playwright/Cypress test frameworks, executing deep OWASP application security assessments, and evaluating production LLM/TTS AI models.
+Mejbaur Bahar Fagun is an accomplished Senior Software Development Engineer in Test (SDET), Test Automation Architect, and Certified Ethical Hacker (CEH) with over 5 years of experience engineering zero-defect test pipelines, designing enterprise Playwright/Cypress test frameworks, executing deep OWASP application security assessments, and evaluating production LLM/TTS AI models.
 
 He is the Founder & Owner of **SQATesting.com** (educating 50,000+ QA engineers monthly) and **KoyJabo.com** (Bangladesh nationwide transit and route navigation platform), and the creator of **Fagun MCP** (an open-source Model Context Protocol server enabling autonomous AI test automation).
 

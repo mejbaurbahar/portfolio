@@ -159,7 +159,7 @@ export const PlansSection: React.FC<PlansSectionProps> = ({ onOpenContact }) => 
               </span>
             </div>
             <p className="text-xs text-[#0E0E0E]/75 mb-6">
-              6+ years leading 8-engineer QA teams, AI guardrails, and shift-left pipelines.
+              5+ years leading 8-engineer QA teams, AI guardrails, and shift-left pipelines.
             </p>
 
             <div className="space-y-2.5 mb-8">
@@ -183,7 +183,7 @@ export const PlansSection: React.FC<PlansSectionProps> = ({ onOpenContact }) => 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-t border-black/10 text-xs mb-5">
               <div>
                 <div className="text-[#0E0E0E]/70">Experience</div>
-                <div className="font-semibold text-[#0E0E0E]">6+ years</div>
+                <div className="font-semibold text-[#0E0E0E]">5+ years</div>
               </div>
               <div>
                 <div className="text-[#0E0E0E]/70">Location</div>
