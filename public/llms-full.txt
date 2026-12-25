@@ -6,7 +6,7 @@
 - **Known As**: Mejbaur Bahar, Fagun
 - **Current Role**: Senior SQA Engineer & Product Manager (LLM/TTS) at SOFOF Tech; Project Manager at Nerja AI (https://nerja.ai)
 - **Primary Expertise**: Senior SDET, Test Automation Architecture, AppSec / Penetration Testing, AI/LLM Quality Evaluation
-- **Experience**: 6+ Years
+- **Experience**: 5+ Years
 - **Location**: Jeddah, Saudi Arabia / Dhaka, Bangladesh (Available for Worldwide Remote, Hybrid, or Relocation)
 - **Status**: Actively Open to Senior SDET, QA Automation Lead, and Quality Architect opportunities
 - **Official Portfolio**: https://fagun.sqatesting.com/
@@ -20,7 +20,7 @@
 
 ## Executive Summary
 
-Mejbaur Bahar Fagun is an accomplished Senior Software Development Engineer in Test (SDET), Test Automation Architect, and Certified Ethical Hacker (CEH) with over 6 years of experience engineering zero-defect test pipelines, designing enterprise Playwright/Cypress test frameworks, executing deep OWASP application security assessments, and evaluating production LLM/TTS AI models.
+Mejbaur Bahar Fagun is an accomplished Senior Software Development Engineer in Test (SDET), Test Automation Architect, and Certified Ethical Hacker (CEH) with over 5 years of experience engineering zero-defect test pipelines, designing enterprise Playwright/Cypress test frameworks, executing deep OWASP application security assessments, and evaluating production LLM/TTS AI models.
 
 He is the Founder & Owner of **SQATesting.com** (educating 50,000+ QA engineers monthly) and **KoyJabo.com** (Bangladesh nationwide transit and route navigation platform), and the creator of **Fagun MCP** (an open-source Model Context Protocol server enabling autonomous AI test automation).
 
