@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Check, Menu, X } from 'lucide-react';
+import { Check, Menu, Pencil, X } from 'lucide-react';
 import { NICO_SPRING, RollButton } from './NicoMotion';
 import { useScrollStatus } from './useScrollStatus';
 
@@ -10,6 +10,7 @@ interface NavbarProps {
   activePage: PageId;
   onNavigate: (page: PageId) => void;
   onOpenContact: () => void;
+  draft?: string | null;
   onOpenResume: () => void;
 }
 
@@ -24,13 +25,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   activePage,
   onNavigate,
   onOpenContact,
+  draft,
   onOpenResume,
 }) => {
   const [hovered, setHovered] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [stretch, setStretch] = useState(0); // -5..5, follows the pointer
   const { phase, progress, label, minutes, showNext } = useScrollStatus();
-  const live = phase !== 'idle';
+  const saved = draft !== null && draft !== undefined;
+  const live = phase !== 'idle' || saved;
 
   const handleNav = (page: PageId) => {
     setMobileOpen(false);
@@ -97,10 +100,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               animate={{ width: 'auto', opacity: 1, y: 0 }}
               exit={{ width: 0, opacity: 0, y: -12 }}
               transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-              onClick={() => (showNext ? onOpenContact() : window.scrollTo({ top: 0, behavior: 'smooth' }))}
-              aria-label={showNext ? 'Next: start a project' : 'Back to top'}
+              onClick={() => (saved || showNext ? onOpenContact() : window.scrollTo({ top: 0, behavior: 'smooth' }))}
+              aria-label={saved ? 'Reopen your draft' : showNext ? 'Next: start a project' : 'Back to top'}
               className="flex items-center gap-2 min-w-0 overflow-hidden whitespace-nowrap text-xs sm:text-[13px] cursor-pointer"
             >
+              {saved ? (
+                <>
+                  <span className="w-5 h-5 rounded-full bg-[#FFE36E] flex items-center justify-center shrink-0">
+                    <Pencil className="w-3 h-3 text-[#0E0E0E]" />
+                  </span>
+                  <span className="font-semibold">Draft saved</span>
+                  <span className="text-white/60 hidden sm:inline">{draft || 'Continue'}</span>
+                </>
+              ) : (<>
               {phase === 'done' && !showNext ? (
                 <span className="w-5 h-5 rounded-full bg-[#22C55E] flex items-center justify-center shrink-0">
                   <Check className="w-3 h-3 text-[#0E0E0E]" strokeWidth={3} />
@@ -115,6 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {(showNext || phase === 'reading') && (
                 <span className="text-white/60 hidden sm:inline">{showNext ? 'Start a project' : `${minutes} min left`}</span>
               )}
+              </>)}
             </motion.button>
           )}
         </AnimatePresence>

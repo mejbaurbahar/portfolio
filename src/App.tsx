@@ -1,7 +1,10 @@
-import React, { useState, useCallback, Suspense, lazy } from 'react';
+import React, { useState, useCallback, useEffect, Suspense, lazy } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Navbar, PageId } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { Scrollbar } from './components/Scrollbar';
+import { PageCover } from './components/PageCover';
+import { Reveal } from './components/Reveal';
 import { ProjectsSection } from './components/ProjectsSection';
 
 const FoundedSection = lazy(() => import('./components/FoundedSection').then(m => ({ default: m.FoundedSection })));
@@ -24,6 +27,30 @@ export default function App() {
 
   const closeContact = useCallback(() => setIsContactModalOpen(false), []);
 
+  const [cover, setCover] = useState<{ page: PageId; leaving: boolean } | null>(null);
+  const [draft, setDraft] = useState<string | null>(null);
+
+  const go = (page: PageId) => {
+    if (cover) return;
+    if (page === activePage || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActivePage(page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else setCover({ page, leaving: false });
+  };
+
+  const covered = () => {
+    if (!cover) return;
+    setActivePage(cover.page);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setCover({ page: cover.page, leaving: true });
+  };
+
+  useEffect(() => {
+    if (draft === null) return;
+    const t = setTimeout(() => setDraft(null), 4600);
+    return () => clearTimeout(t);
+  }, [draft]);
+
   const handleOpenContact = () => {
     setIsContactModalOpen(true);
   };
@@ -36,10 +63,14 @@ export default function App() {
       {/* Top Dynamic Island Notch Header */}
       <Navbar
         activePage={activePage}
-        onNavigate={setActivePage}
+        onNavigate={go}
         onOpenResume={() => setIsResumeOpen(true)}
         onOpenContact={handleOpenContact}
+        draft={draft}
       />
+
+      <Scrollbar />
+      {cover && <PageCover {...cover} onCovered={covered} onDone={() => setCover(null)} />}
 
       <main className="bg-white">
         <AnimatePresence mode="wait">
@@ -55,16 +86,16 @@ export default function App() {
                 onOpenResume={() => setIsResumeOpen(true)}
                 onOpenContact={handleOpenContact}
               />
-              <ProjectsSection onViewAll={() => { setActivePage('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+              <ProjectsSection onViewAll={() => go('work')} />
               <Suspense fallback={null}>
-                <FoundedSection />
-                <ExperienceSection />
-                <SkillsSection onOpenContact={handleOpenContact} />
-                <CertificationsSection />
-                <PlansSection onOpenContact={handleOpenContact} />
-                <SqaPlatformSection onViewAll={() => { setActivePage('news'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
-                <RightNowSection onOpenContact={handleOpenContact} />
-                <InteractiveLab />
+                <Reveal><FoundedSection /></Reveal>
+                <Reveal><ExperienceSection /></Reveal>
+                <Reveal><SkillsSection onOpenContact={handleOpenContact} /></Reveal>
+                <Reveal><CertificationsSection /></Reveal>
+                <Reveal><PlansSection onOpenContact={handleOpenContact} /></Reveal>
+                <Reveal><SqaPlatformSection onViewAll={() => go('news')} /></Reveal>
+                <Reveal><RightNowSection onOpenContact={handleOpenContact} /></Reveal>
+                <Reveal><InteractiveLab /></Reveal>
               </Suspense>
             </motion.div>
           )}
@@ -91,12 +122,12 @@ export default function App() {
               className="pt-14"
             >
               <Suspense fallback={null}>
-                <FoundedSection />
-                <ExperienceSection />
-                <SkillsSection onOpenContact={handleOpenContact} />
-                <CertificationsSection />
-                <InteractiveLab />
-                <RightNowSection onOpenContact={handleOpenContact} />
+                <Reveal><FoundedSection /></Reveal>
+                <Reveal><ExperienceSection /></Reveal>
+                <Reveal><SkillsSection onOpenContact={handleOpenContact} /></Reveal>
+                <Reveal><CertificationsSection /></Reveal>
+                <Reveal><InteractiveLab /></Reveal>
+                <Reveal><RightNowSection onOpenContact={handleOpenContact} /></Reveal>
               </Suspense>
             </motion.div>
           )}
@@ -110,7 +141,7 @@ export default function App() {
               transition={{ duration: 0.2 }}
             >
               <Suspense fallback={null}>
-                <SqaPlatformSection fullPage />
+                <Reveal><SqaPlatformSection fullPage /></Reveal>
               </Suspense>
             </motion.div>
           )}
@@ -121,7 +152,7 @@ export default function App() {
           <ContactSection />
           <Footer
             onOpenResume={() => setIsResumeOpen(true)}
-            onNavigate={setActivePage}
+            onNavigate={go}
           />
         </Suspense>
       </main>
@@ -138,8 +169,9 @@ export default function App() {
         <StartProjectModal
           isOpen={isContactModalOpen}
           onClose={closeContact}
-          onNavigate={setActivePage}
+          onNavigate={go}
           activePage={activePage}
+          onDraft={setDraft}
         />
       </Suspense>
     </div>
