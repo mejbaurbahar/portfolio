@@ -38,7 +38,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   const fagunMcp = PROJECTS.find((p) => p.id === 'fagun-mcp') || PROJECTS[0];
   const koyJabo = PROJECTS.find((p) => p.id === 'koyjabo-platform') || PROJECTS[1];
-  const bugMatrix = PROJECTS.find((p) => p.id === 'bug-matrix-extension') || PROJECTS[4];
 
   const filteredProjects =
     activeCategory === 'all'
@@ -142,14 +141,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               </div>
             </motion.div>
 
-            {/* Right Stacked 2 Cards */}
+            {/* Right Card */}
             <div className="lg:col-span-5 flex flex-col gap-4">
-              {/* Top-Right Card — Koy Jabo */}
+              {/* Right Card — Koy Jabo */}
               <motion.div
                 whileHover={{ y: -4 }}
                 transition={NICO_SPRING}
                 onClick={() => setSelectedProject(koyJabo)}
-                className="relative rounded-[18px] overflow-hidden bg-[#EAF4EC] min-h-[260px] sm:min-h-[290px] group cursor-pointer flex flex-col justify-between p-4 sm:p-5"
+                className="relative flex-1 rounded-[18px] overflow-hidden bg-[#EAF4EC] min-h-[260px] sm:min-h-[290px] group cursor-pointer flex flex-col justify-between p-4 sm:p-5"
               >
                 <img
                   src="Assets/project/koyjabo.png"
@@ -174,43 +173,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#0E0E0E] text-xs font-medium shadow-md">
                     <span>🚌</span>
                     <span>170M+ Citizens</span>
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Bottom-Right Card — Bug Matrix */}
-              <motion.div
-                whileHover={{ y: -4 }}
-                transition={NICO_SPRING}
-                onClick={() => setSelectedProject(bugMatrix)}
-                className="relative rounded-[18px] overflow-hidden bg-[#F5F2EB] min-h-[260px] sm:min-h-[290px] group cursor-pointer flex flex-col justify-between p-4 sm:p-5"
-              >
-                <img
-                  src="Assets/project/bugs_matrix.png"
-                  alt={bugMatrix.title}
-                  className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
-
-                <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#FFE36E] text-[#0E0E0E] text-xs font-semibold">
-                    Chrome Web Store, 2025
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-medium backdrop-blur-sm">
-                    5,000+ QA Users
-                  </span>
-                </div>
-
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#0E0E0E] text-xs sm:text-sm font-medium shadow-md group-hover:bg-[#FFE36E] group-hover:-translate-y-0.5 transition-all duration-300">
-                    <strong className="font-semibold">Bug Matrix</strong>
-                    <span className="text-[#6B6B6B]">SQA Hub</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#0E0E0E] text-xs font-medium shadow-md">
-                    <span>⭐</span>
-                    <span>4.9 / 5.0 Rating</span>
                   </span>
                 </div>
               </motion.div>
