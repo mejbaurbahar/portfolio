@@ -4,8 +4,8 @@ export const PERSONAL_INFO = {
   name: 'Mejbaur Bahar Fagun',
   shortName: 'Fagun',
   title: 'Senior Software QA Engineer & Cybersecurity Expert',
-  subtitle: 'Senior Software Engineer - QA · Creator of Fagun MCP, Bug Matrix, KoyJabo.com & Founder of SQATesting.com',
-  bio: 'Senior Quality Assurance Engineer and Certified Ethical Hacker (CEH) with over 6 years of experience architecting enterprise test automation frameworks (Playwright, Cypress, Selenium), offensive AppSec testing (OWASP Top 10, XSS, API security), and AI/ML model quality validation. Creator of Fagun MCP (autonomous browser QA engine), Bug Matrix, KoyJabo.com, and founder of SQATesting.com.',
+  subtitle: 'Senior Software Engineer - QA · Founder & Owner of SQATesting.com and KoyJabo.com · Creator of Fagun MCP',
+  bio: 'Senior Quality Assurance Engineer and Certified Ethical Hacker (CEH) with over 6 years of experience architecting enterprise test automation frameworks (Playwright, Cypress, Selenium), offensive AppSec testing (OWASP Top 10, XSS, API security), and AI/ML model quality validation. Founder & Owner of SQATesting.com and KoyJabo.com, and creator of Fagun MCP (autonomous browser QA engine).',
   email: 'fagun115946@gmail.com',
   phone: '+8801316314566',
   location: 'Dhaka, Bangladesh · Remote (SOFOF Tech, Jeddah)',
@@ -206,36 +206,6 @@ class FagunXSSRecon:
     }
   },
   {
-    id: 'bug-matrix-extension',
-    title: 'Bug Matrix 🐞 – SQA Testing Tools Hub',
-    category: 'tools',
-    categoryLabel: 'Developer Tools & Extensions',
-    shortDescription: 'Published Chrome extension used by 5,000+ QA engineers for viewport emulation, cookie/JWT manipulation, and instant bug formatting.',
-    fullDescription: 'Created and published a popular browser extension dedicated to accelerating manual and exploratory testing workflows. Provides one-click responsive device presets, simulated network throttling, instant DOM element bounding boxes, and one-click export to JIRA and GitHub Issues format.',
-    architectureDetails: [
-      'Manifest V3 compliant extension using Chrome DevTools Protocol (CDP)',
-      'Storage synchronization across browser profiles',
-      'In-memory session token switcher for multi-role QA testing',
-      'Automated visual annotator with canvas markup tools'
-    ],
-    features: [
-      'Device screen presets: iPhone 16 Pro, Pixel 9, iPad Air, 4K Ultrawide',
-      'Session storage and HTTP-only cookie snapshotting',
-      'Pre-built bug ticket templates following ISTQB standard defect reporting',
-      'Custom regex validator for input boundary testing'
-    ],
-    metrics: [
-      { label: 'Active QA Users', value: '5,000+' },
-      { label: 'Chrome Web Store Rating', value: '4.9 / 5.0' },
-      { label: 'Time Saved per Bug Report', value: '6 mins' }
-    ],
-    tags: ['Chrome Extension', 'JavaScript', 'Manifest V3', 'DevTools', 'Productivity'],
-    githubUrl: 'https://github.com/mejbaurbahar',
-    demoUrl: 'https://chromewebstore.google.com',
-    featured: true,
-    colorScheme: 'emerald'
-  },
-  {
     id: 'click-n-test-hacker',
     title: "Click 'n Test - Hacker Mode Security Extension",
     category: 'security',
@@ -373,7 +343,7 @@ class FagunXSSRecon:
 export const FOUNDED_VENTURES: Experience[] = [
   {
     id: 'koyjabo',
-    role: 'Owner & Founder',
+    role: 'Founder & Owner',
     company: 'Koy Jabo (koyjabo.com)',
     logoUrl: 'Assets/logos/koyjabo.png',
     period: 'Dec 2025 - Present',
@@ -388,19 +358,17 @@ export const FOUNDED_VENTURES: Experience[] = [
     color: 'emerald'
   },
   {
-    id: 'bugmatrix',
-    role: 'Owner, Founder & Creator',
-    company: 'Bug Matrix & SQATesting.com',
-    logoUrl: 'Assets/logos/bugmatrix.png',
+    id: 'sqatesting',
+    role: 'Founder & Owner',
+    company: 'SQATesting.com',
+    logoUrl: 'Assets/logos/sqatesting.png',
     period: 'Oct 2024 - Present',
     location: 'Dhaka, Bangladesh · Global Platform',
-    type: 'Owner & Founder',
+    type: 'Founder & Owner',
     highlights: [
-      'Created and own "Bug Matrix" and "Click \'n Test" on Chrome Web Store, trusted by 5,000+ QA engineers worldwide.',
-      'Provides one-click responsive device presets, simulated network throttling, instant DOM element bounding boxes, and one-click export to JIRA & GitHub.',
-      'Founded SQATesting.com, educating 50,000+ monthly QA engineers with open-source test frameworks and certification guides.'
+      'Founded and own SQATesting.com, educating 50,000+ monthly QA engineers with open-source test frameworks and certification guides.'
     ],
-    skills: ['Chrome Extensions', 'Manifest V3', 'DevTools Protocol', 'SQATesting.com', 'Owner & Founder'],
+    skills: ['QA Education', 'Test Automation', 'AppSec Guides', 'Founder & Owner'],
     color: 'purple'
   }
 ];

@@ -22,7 +22,7 @@
 
 Mejbaur Bahar Fagun is an accomplished Senior Software Development Engineer in Test (SDET), Test Automation Architect, and Certified Ethical Hacker (CEH) with over 6 years of experience engineering zero-defect test pipelines, designing enterprise Playwright/Cypress test frameworks, executing deep OWASP application security assessments, and evaluating production LLM/TTS AI models.
 
-He is the Founder & Lead Architect of **SQATesting.com** (educating 50,000+ QA engineers monthly), creator of **Fagun MCP** (an open-source Model Context Protocol server enabling autonomous AI test automation), creator of **Bug Matrix** (a popular Chrome Web Store productivity extension for testers), and founder of **KoyJabo.com** (Bangladesh nationwide transit and route navigation platform).
+He is the Founder & Owner of **SQATesting.com** (educating 50,000+ QA engineers monthly) and **KoyJabo.com** (Bangladesh nationwide transit and route navigation platform), and the creator of **Fagun MCP** (an open-source Model Context Protocol server enabling autonomous AI test automation).
 
 ---
 
@@ -56,19 +56,18 @@ He is the Founder & Lead Architect of **SQATesting.com** (educating 50,000+ QA e
 ## Flagship Products & Inventions
 
 1. **SQATesting.com** (https://sqatesting.com)
-   - Role: Founder & Lead Architect
+   - Role: Founder & Owner
    - Impact: 50,000+ monthly QA readers across 120+ countries, publishing open-source frameworks and ISTQB/AppSec guides.
 
 2. **Fagun MCP Server** (https://github.com/mejbaurbahar/fagun)
    - Role: Creator & Maintainer
    - Description: Open-source Model Context Protocol (MCP) server equipping AI coding assistants (Claude, Cursor, Windsurf) with autonomous browser QA, Playwright test execution, and DOM security auditing capabilities.
 
-3. **Bug Matrix & Click 'n Test** (Chrome Web Store)
+3. **Click 'n Test** (Chrome Web Store)
    - Role: Creator & Developer
-   - Impact: Trusted by 5,000+ QA engineers for instant responsive device presets, simulated network throttling, and one-click bug export to JIRA and GitHub.
 
 4. **KoyJabo.com** (https://koyjabo.com)
-   - Role: Founder & Technical Lead
+   - Role: Founder & Owner
    - Description: Smart mobility and transit route discovery platform mapping local buses, Dhaka Metro Rail (MRT Line 6), trains, launches, and flights for 170M+ citizens across Bangladesh.
 
 ---
@@ -79,13 +78,13 @@ He is the Founder & Lead Architect of **SQATesting.com** (educating 50,000+ QA e
    - Period: Sep 2026 - Present | Jeddah, Saudi Arabia (Remote)
    - Highlights: Spearhead functional, latency, and safety QA for proprietary LLM and TTS audio models; lead engineering sprints as PM; deploy automated test suites across web, mobile, and APIs.
 
-2. **Koy Jabo (koyjabo.com)** — Founder & Technical Lead
+2. **Koy Jabo (koyjabo.com)** — Founder & Owner
    - Period: Dec 2025 - Present | Dhaka, Bangladesh
    - Highlights: Architected nationwide transit routing engine, real-time stop mapping, and high-performance PWA for Bangladesh citizens.
 
-3. **Bug Matrix & SQATesting.com** — Founder & Creator
+3. **SQATesting.com** — Founder & Owner
    - Period: Oct 2024 - Present | Global Platform
-   - Highlights: Published developer extensions on Chrome Web Store; founded SQATesting.com educational portal reaching 50K+ monthly engineers.
+   - Highlights: Founded and own SQATesting.com, an educational portal reaching 50,000+ monthly QA engineers.
 
 4. **Markopolo AI INC** — Senior Software Engineer QA (L4)
    - Period: Nov 2025 - Sep 2026 | Dhaka, Bangladesh (Remote)

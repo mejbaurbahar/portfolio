@@ -6,12 +6,12 @@ import { NICO_SPRING } from './NicoMotion';
 
 const VENTURE_URLS: Record<string, string> = {
   koyjabo: 'https://koyjabo.com',
-  bugmatrix: 'https://sqatesting.com',
+  sqatesting: 'https://sqatesting.com',
 };
 
 const VENTURE_BG: Record<string, string> = {
   koyjabo: '#FFE36E',
-  bugmatrix: '#CDBBFF',
+  sqatesting: '#CDBBFF',
 };
 
 export const FoundedSection: React.FC = () => {
