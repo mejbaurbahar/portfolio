@@ -96,3 +96,22 @@
 .animate-nico-dot {
   animation: nico-sp 1.4s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
+
+/* Concave corners that melt the header notch into the top bezel */
+.nico-notch::before,
+.nico-notch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+}
+.nico-notch::before {
+  right: calc(100% - 1px);
+  background: radial-gradient(circle at 0 100%, transparent 13.25px, #0e0e0e 14px);
+}
+.nico-notch::after {
+  left: calc(100% - 1px);
+  background: radial-gradient(circle at 100% 100%, transparent 13.25px, #0e0e0e 14px);
+}

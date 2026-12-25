@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -10,6 +10,7 @@ interface StartProjectModalProps {
   isOpen: boolean;
   onClose: () => void;
   onNavigate?: (page: PageId) => void;
+  activePage?: PageId;
 }
 
 const NEED_OPTIONS = [
@@ -30,6 +31,7 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
   isOpen,
   onClose,
   onNavigate,
+  activePage,
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -41,6 +43,26 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
   const [focused, setFocused] = useState<FocusField>('name');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [sent, setSent] = useState(false);
+
+  // Grow out of the header notch: start at its size, spring to the full sheet.
+  const { from, to } = useMemo(
+    () => ({
+      from: document.querySelector<HTMLElement>('nav[aria-label="Main"]')?.offsetWidth ?? 300,
+      to: Math.min(1180, document.documentElement.clientWidth - 48),
+    }),
+    [isOpen]
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [isOpen, onClose]);
 
   const completion = useMemo(() => {
     let score = 0;
@@ -98,23 +120,31 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0.2, delay: 0.22 } }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-[8px] px-2 sm:px-6 bg-black/45 backdrop-blur-md overflow-y-auto pb-8"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[8px] bg-[#0E0E0E]/[0.28] overflow-y-auto pb-8"
         >
           <motion.div
             role="dialog"
+            aria-modal="true"
             aria-label="Start a project"
-            initial={{ y: -32, opacity: 0, scale: 0.98 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: -24, opacity: 0, scale: 0.98 }}
-            transition={NICO_SPRING}
+            initial={{ width: from }}
+            animate={{ width: to }}
+            exit={{ width: from, transition: { type: 'spring', stiffness: 320, damping: 33 } }}
+            transition={{ type: 'spring', stiffness: 300, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[1180px] rounded-b-[20px] overflow-hidden shadow-[0_28px_80px_rgba(0,0,0,0.4)] border border-black/15"
+            className="nico-notch relative shrink-0"
+          >
+          <motion.div
+            initial={{ height: 50 }}
+            animate={{ height: 'auto' }}
+            exit={{ height: 50, transition: { type: 'spring', stiffness: 380, damping: 36 } }}
+            transition={{ type: 'spring', stiffness: 260, damping: 30 }}
+            className="w-full bg-[#0E0E0E] rounded-b-[20px] overflow-hidden shadow-[0_30px_90px_rgba(14,14,14,0.3)]"
           >
             {/* Top Black Header Bar matching nicotm.framer.website */}
-            <div className="bg-[#0E0E0E] text-white px-4 sm:px-6 h-[52px] flex items-center justify-between gap-4">
+            <div className="text-white px-3 h-[50px] flex items-center justify-between gap-4 overflow-hidden">
               <div className="flex items-center gap-2">
                 <img
                   src="Assets/Icons/profile-hero.png"
@@ -126,13 +156,13 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
                 </span>
               </div>
 
-              <div className="hidden sm:flex items-center gap-5 text-xs font-medium text-white/75">
+              <div className="hidden md:flex items-center gap-1 text-xs font-medium text-white/75">
                 {(['home', 'work', 'studio', 'news'] as PageId[]).map((p) => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => handleNav(p)}
-                    className="capitalize hover:text-white transition-colors cursor-pointer"
+                    className={`capitalize px-3.5 py-2 rounded-full hover:text-white transition-colors cursor-pointer ${p === activePage ? 'bg-white/10 text-white' : ''}`}
                   >
                     {p}
                   </button>
@@ -149,9 +179,12 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
             </div>
 
             {/* Split 2-Column Body */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 bg-white">
+            <div
+              style={{ width: to }}
+              className="relative left-1/2 -translate-x-1/2 grid grid-cols-1 lg:grid-cols-12 gap-[5px] p-[5px]"
+            >
               {/* Left Column: Lavender Live Brief Preview Card */}
-              <div className="lg:col-span-5 bg-[#CDBBFF] p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+              <div className="lg:col-span-5 rounded-[14px] bg-[#CDBBFF] p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
                 {/* Subtle Watermark */}
                 <div
                   aria-hidden="true"
@@ -273,7 +306,7 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
               {/* Right Column: Interactive Form */}
               <form
                 onSubmit={handleSubmit}
-                className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4"
+                className="rounded-[14px] bg-white lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4"
               >
                 <div>
                   <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#0E0E0E] leading-none mb-1.5">
@@ -452,6 +485,7 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
                 <ContactLinks className="bg-[#F3F3F3] hover:bg-[#E5E5E5] text-[#0E0E0E]" />
               </form>
             </div>
+          </motion.div>
           </motion.div>
         </motion.div>
       )}
