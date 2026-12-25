@@ -14,6 +14,7 @@ const CertificationsSection = lazy(() => import('./components/CertificationsSect
 const PlansSection = lazy(() => import('./components/PlansSection').then(m => ({ default: m.PlansSection })));
 const SqaPlatformSection = lazy(() => import('./components/SqaPlatformSection').then(m => ({ default: m.SqaPlatformSection })));
 const RightNowSection = lazy(() => import('./components/RightNowSection').then(m => ({ default: m.RightNowSection })));
+const FaqSection = lazy(() => import('./components/FaqSection').then(m => ({ default: m.FaqSection })));
 const InteractiveLab = lazy(() => import('./components/InteractiveLab').then(m => ({ default: m.InteractiveLab })));
 const ContactSection = lazy(() => import('./components/ContactSection').then(m => ({ default: m.ContactSection })));
 const Footer = lazy(() => import('./components/Footer').then(m => ({ default: m.Footer })));
@@ -96,6 +97,7 @@ export default function App() {
                 <Reveal><SqaPlatformSection onViewAll={() => go('news')} /></Reveal>
                 <Reveal><RightNowSection onOpenContact={handleOpenContact} /></Reveal>
                 <Reveal><InteractiveLab /></Reveal>
+                <Reveal><FaqSection /></Reveal>
               </Suspense>
             </motion.div>
           )}
