@@ -46,7 +46,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenContact }) => {
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...NICO_SPRING, delay: 0.05 }}
-        className="flex items-center justify-between gap-3 pt-1"
+        className="flex flex-col items-start gap-3 pt-10 sm:flex-row sm:items-center sm:justify-between xl:pt-1"
       >
         <div className="font-display font-semibold text-xl sm:text-2xl tracking-tight text-[#0E0E0E] flex items-center gap-2">
           <span>Hello</span>
@@ -63,11 +63,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenContact }) => {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           onClick={onOpenContact}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF7EE] text-[#166534] text-xs font-medium hover:bg-[#DCFCE7] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF7EE] text-[#166534] text-xs font-medium text-left hover:bg-[#DCFCE7] transition-colors cursor-pointer"
         >
-          <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-nico-dot" />
-          <span className="hidden sm:inline">{PERSONAL_INFO.availability}</span>
-          <span className="sm:hidden">Available for Senior SDET</span>
+          <span className="w-2 h-2 shrink-0 rounded-full bg-[#22C55E] animate-nico-dot" />
+          <span>{PERSONAL_INFO.availability}</span>
         </motion.button>
       </motion.div>
 
