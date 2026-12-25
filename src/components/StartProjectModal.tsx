@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -11,6 +11,7 @@ interface StartProjectModalProps {
   onClose: () => void;
   onNavigate?: (page: PageId) => void;
   activePage?: PageId;
+  onDraft?: (name: string | null) => void;
 }
 
 const NEED_OPTIONS = [
@@ -32,6 +33,7 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
   onClose,
   onNavigate,
   activePage,
+  onDraft,
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -43,6 +45,20 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
   const [focused, setFocused] = useState<FocusField>('name');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [sent, setSent] = useState(false);
+
+  // Closing with unsent input shows a "Draft saved" note in the header.
+  const submitted = useRef(false);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (isOpen) {
+      wasOpen.current = true;
+      submitted.current = false;
+      onDraft?.(null);
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      if (!submitted.current && (name || email || message)) onDraft?.(name.trim().split(/\s+/)[0]);
+    }
+  }, [isOpen]);
 
   // Grow out of the header notch: start at its size, spring to the full sheet.
   const { from, to } = useMemo(
@@ -107,6 +123,7 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
       `Name: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\nNeeds: ${needs}\nBudget/Type: ${budget || 'N/A'}\nTimeline: ${when || 'Flexible'}\n\nMessage:\n${message}`
     );
     window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
+    submitted.current = true;
     setSent(true);
     setTimeout(() => {
       setSent(false);

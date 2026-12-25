@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, FileText } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
 import { PageId } from './Navbar';
 
 interface FooterProps {
@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume, onNavigate }) => {
             </li>
             <li>
               <button onClick={() => go('work')} className="hover:underline cursor-pointer">
-                Work <sup className="text-[10px] text-[#6B6B6B]">10</sup>
+                Work <sup className="text-[10px] text-[#6B6B6B]">{PROJECTS.length}</sup>
               </button>
             </li>
             <li>
