@@ -427,6 +427,7 @@ export const EXPERIENCES: Experience[] = [
     id: 'nerja-ai',
     role: 'Project Manager',
     company: 'Nerja AI',
+    logoUrl: 'Assets/logos/nerja.png',
     period: 'Present',
     location: 'nerja.ai',
     type: 'Current Role',
