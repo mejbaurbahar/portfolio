@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Copy, Check, ChevronUp, ChevronDown, Send } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { NICO_SPRING, RollButton } from './NicoMotion';
+import { ContactLinks } from './ContactLinks';
 
 export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -85,6 +86,9 @@ export const ContactSection: React.FC = () => {
                 </div>
               </div>
             </button>
+            <div className="mt-3">
+              <ContactLinks className="bg-white/10 hover:bg-white/20 text-white" />
+            </div>
           </div>
         </div>
 
@@ -217,7 +221,7 @@ export const ContactSection: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFE36E] text-[#0E0E0E] font-semibold text-xs sm:text-sm hover:bg-white transition-colors cursor-pointer shrink-0"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>{sent ? 'Opened!' : 'Send'}</span>
+              <span>{sent ? 'Check mail app' : 'Send'}</span>
             </button>
           </div>
           </motion.form>

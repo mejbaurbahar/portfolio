@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { ContactLinks } from './ContactLinks';
 import { PageId } from './Navbar';
 import { NICO_SPRING } from './NicoMotion';
 
@@ -447,6 +448,8 @@ export const StartProjectModal: React.FC<StartProjectModalProps> = ({
                 >
                   {ctaLabel}
                 </button>
+                <p className="text-xs text-[#6B6B6B]">No mail app? Reach me directly:</p>
+                <ContactLinks className="bg-[#F3F3F3] hover:bg-[#E5E5E5] text-[#0E0E0E]" />
               </form>
             </div>
           </motion.div>
