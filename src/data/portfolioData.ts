@@ -424,6 +424,17 @@ export const EXPERIENCES: Experience[] = [
     color: 'cyan'
   },
   {
+    id: 'nerja-ai',
+    role: 'Project Manager',
+    company: 'Nerja AI',
+    period: 'Present',
+    location: 'nerja.ai',
+    type: 'Current Role',
+    highlights: ['Project Manager of Nerja AI (nerja.ai).'],
+    skills: ['Project Management'],
+    color: 'cyan'
+  },
+  {
     id: 'markopolo',
     role: 'Senior Software Engineer QA (L4)',
     company: 'Markopolo AI INC',
